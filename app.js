@@ -111,12 +111,77 @@ function pickVoice() {
   voice = (mine && vs.find(v => v.voiceURI === mine)) || vs.find(v => /premium|enhanced|mejorad|mejorada/i.test(v.name + ' ' + v.voiceURI)) || vs.find(v => /kyoko|otoya|o-ren|hattori/i.test(v.name)) || vs[0] || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(t) {
-  if (!('speechSynthesis' in window) || !t) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(String(t).replace(/〜/g, ''));
-  u.lang = 'ja-JP'; try { if (voice) u.voice = voice; } catch (_) {} u.rate = +(ls('dj-rate') || 0.85);
-  speechSynthesis.speak(u);
+// ===== Voz de IA (ElevenLabs): cada frase se genera una vez y se guarda en el móvil =====
+const EL = 'https://api.elevenlabs.io/v1/';
+const elKey = () => ls('dj-el-key') || '';
+const elVoice = alt => ls(alt ? 'dj-el-vb' : 'dj-el-va') || ls('dj-el-va') || '';
+const clean = t => String(t || '').replace(/〜/g, '').trim();
+const clipUrl = (vid, t) => 'https://dj-audio.local/' + vid + '/' + encodeURIComponent(t);
+async function elClip(t, vid, fetchIt = true) {
+  const c = await caches.open('dj-audio'), k = clipUrl(vid, t);
+  const hit = await c.match(k); if (hit) return hit.blob();
+  if (!fetchIt || !elKey()) return null;
+  const r = await fetch(EL + 'text-to-speech/' + vid + '?output_format=mp3_44100_64', { method: 'POST',
+    headers: { 'xi-api-key': elKey(), 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+    body: JSON.stringify({ text: t, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.55, similarity_boost: 0.75 } }) });
+  if (!r.ok) throw new Error('el' + r.status);
+  const b = await r.blob(); await c.put(k, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }));
+  ls('dj-el-used', String(+(ls('dj-el-used') || 0) + t.length));
+  return b;
+}
+// Un único reproductor: en iOS hay que «desbloquearlo» con el primer toque
+const player = new Audio(); player.preload = 'auto';
+let audioOn = false;
+function silentWav() { const n = 800, b = new Uint8Array(44 + n), d = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true); b.fill(128, 44);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
+addEventListener('pointerdown', () => { if (audioOn) return; audioOn = true; player.src = silentWav(); player.play().catch(() => {}); }, { once: false, passive: true });
+let sayTok = 0, lastUrl = null;
+function synth(t) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ja-JP'; try { if (voice) u.voice = voice; } catch (_) {} u.rate = +(ls('dj-rate') || 0.85);
+    u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+  });
+}
+async function say(t, alt) {
+  t = clean(t); if (!t) return;
+  const my = ++sayTok;
+  try { player.pause(); } catch (_) {} if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const vid = elVoice(alt);
+  if (elKey() && vid) {
+    try {
+      const b = await elClip(t, vid);
+      if (my !== sayTok) return;
+      if (b) {
+        if (lastUrl) URL.revokeObjectURL(lastUrl);
+        lastUrl = URL.createObjectURL(b); player.src = lastUrl; player.playbackRate = Math.max(0.7, +(ls('dj-rate') || 0.85) + 0.15);
+        await player.play();
+        await new Promise(res => { player.onended = player.onerror = player.onpause = () => res(); });
+        return;
+      }
+    } catch (e) { if (/^el40[13]/.test(e.message)) toast('ElevenLabs no acepta la clave (revísala en Ajustes)'); else if (/^el/.test(e.message)) toast('ElevenLabs: ' + e.message.slice(2) + ' · uso la voz del iPhone'); }
+  }
+  if (my === sayTok) await synth(t);
+}
+let seqTok = 0, elList = [];
+async function elLoadVoices() {
+  const r = await fetch(EL + 'voices', { headers: { 'xi-api-key': elKey() } });
+  if (!r.ok) throw new Error('el' + r.status);
+  const j = await r.json();
+  elList = (j.voices || []).map(v => { const l = v.labels || {}; return { id: v.voice_id, name: v.name, ja: /japan|ja/i.test((l.language || '') + ' ' + (l.accent || '') + ' ' + (v.fine_tuning && v.fine_tuning.language || '')), desc: [l.language, l.accent, l.gender, l.age, v.category === 'premade' ? 'predeterminada' : 'tuya'].filter(Boolean).join(' · ') }; })
+    .sort((a, b) => b.ja - a.ja);
+}
+async function sayAll(list) { const my = ++seqTok; for (const [t, alt] of list) { if (my !== seqTok) return; await say(t, alt); if (my !== seqTok) return; await new Promise(r => setTimeout(r, 250)); } }
+// Todas las frases de la app (para descargarlas de una vez)
+function allClips() {
+  const m = new Map(), add = (t, alt) => { t = clean(t); if (t) m.set((alt ? 'B' : 'A') + t, [t, !!alt]); };
+  for (const id in CARDS) { const c = CARDS[id]; add(c.t === 'kana' ? c.ch : c.t === 'vocab' ? c.kana : c.wk); }
+  for (const g of Object.values(GRAMMAR)) g.ex.forEach(e => add(e[0]));
+  for (const c of Object.values(CONVS)) for (const l of c.lines) { if (l.w === 'me') l.o.forEach(o => add(o[0], 1)); else add(l.jp); }
+  add('こんにちは。にほんごを べんきょう しましょう。');
+  return [...m.values()];
 }
 
 // ===== Tiempo de estudio =====
@@ -535,7 +600,7 @@ function startConv(stage, item) {
   advance();
   v.render = () => {
     const cur = c.lines[v.li], done = v.li >= c.lines.length;
-    const bub = l => `<button class="bub ${l.me ? 'me' : ''}" data-a="say" data-v="${esc(l.jp)}"><div class="j">${l.jp}</div>${v.ro ? `<div class="r">${esc(l.ro)}</div>` : ''}${l.es ? `<div class="e">${esc(l.es)}</div>` : ''}</button>`;
+    const bub = l => `<button class="bub ${l.me ? 'me' : ''}" data-a="${l.me ? 'say2' : 'say'}" data-v="${esc(l.jp)}"><div class="j">${l.jp}</div>${v.ro ? `<div class="r">${esc(l.ro)}</div>` : ''}${l.es ? `<div class="e">${esc(l.es)}</div>` : ''}</button>`;
     return `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.back}</button><div style="flex:1"><div class="k">${esc(stage.city)} · conversación</div><h1 style="font-size:22px">${esc(c.t)}</h1></div>
       <button class="pill" data-a="ro" style="font-size:12px">${v.ro ? 'Ocultar' : 'Ver'} romaji</button></div>
       <div class="card small" style="padding:10px 14px;line-height:1.4">Misión: ${esc(c.mission)} Toca cada frase para oírla.</div>
@@ -548,17 +613,17 @@ function startConv(stage, item) {
   v.pick = k => {
     const o = c.lines[v.li].o[k];
     if (!o[3]) { v.bad[k] = 1; v.err++; render(); return; }
-    v.shown.push({ me: 1, jp: o[0], ro: o[1], es: '' }); say(o[0]); v.li++; v.bad = {};
+    v.shown.push({ me: 1, jp: o[0], ro: o[1], es: '' }); v.li++; v.bad = {};
     const before = v.shown.length; advance();
     render();
-    if (v.shown.length > before) setTimeout(() => say(v.shown[v.shown.length - 1].jp), 1400);
+    sayAll([[o[0], 1], ...v.shown.slice(before).map(l => [l.jp])]);
   };
   v.done = () => {
     if (!S.done[item.id]) { S.done[item.id] = Date.now(); addXp(50); }
     save(); view = { render: () => resultView({ k: '話', t: 'Conversación superada' }, [['Fallos', v.err + ''], ['XP', '+50']], 'Volver al dojo', nextLabel(stage)) }; render();
   };
   open(v);
-  setTimeout(() => v.shown.length && say(v.shown.map(l => l.jp).join('。')), 400);
+  setTimeout(() => v.shown.length && sayAll(v.shown.map(l => [l.jp])), 400);
 }
 // Cápsula de cultura
 function startCult(stage, item) {
@@ -624,6 +689,19 @@ function settingsSheet() {
     <div class="seg"><button data-a="bossany" data-v="0" class="${!s.bossAny ? 'on' : ''}">Solo fin de semana</button><button data-a="bossany" data-v="1" class="${s.bossAny ? 'on' : ''}">Cualquier día</button></div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <h3 style="font-size:16px">Voz de IA (ElevenLabs)</h3>
+    <p class="small" style="margin:0">Voces japonesas que suenan a persona real. La clave solo se guarda en este iPhone. Cada frase se genera una vez y se queda en el móvil, así que gasta muy pocos créditos.</p>
+    <label class="fld">Clave de ElevenLabs<input type="password" id="elkey" value="${esc(elKey())}" placeholder="sk_…" autocomplete="off"></label>
+    <button class="btn ind" data-a="elsave">Guardar y ver voces</button>
+    <div class="small" id="elMsg">${elKey() ? (elVoice() ? 'Activada · ' + (+(ls('dj-el-used') || 0)) + ' caracteres usados' : 'Elige una voz abajo') : 'Sin activar: se usa la voz del iPhone.'}</div>
+    ${elList.length ? `<div class="small" style="font-weight:600;color:var(--ink)">Elige la voz principal (1) y la tuya en las conversaciones (2):</div>
+    <div class="list">${elList.map(v => `<div class="it" style="padding:8px 10px"><span style="flex:1;min-width:0"><span style="display:block;font-weight:600">${esc(v.name)}</span><span class="small">${esc(v.desc)}</span></span>
+      <button class="pill" style="background:var(--bg)" data-a="eltest" data-v="${esc(v.id)}">Oír</button>
+      <button class="pill" style="${ls('dj-el-va') === v.id ? 'background:var(--ink);color:var(--bg)' : 'background:var(--bg)'}" data-a="elpick" data-v="A|${esc(v.id)}">1</button>
+      <button class="pill" style="${ls('dj-el-vb') === v.id ? 'background:var(--ind);color:#fff' : 'background:var(--bg)'}" data-a="elpick" data-v="B|${esc(v.id)}">2</button></div>`).join('')}</div>` : ''}
+    ${elKey() && elVoice() ? `<button class="btn ghost" style="border:2px solid var(--line)" data-a="eldl">Descargar todos los audios (${allClips().filter(c => !c[1] || ls('dj-el-vb')).length})</button><div class="small" id="dlMsg">Recomendado con wifi. Así funcionan sin conexión.</div>` : ''}
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
     <h3 style="font-size:16px">Voz</h3>
     <p class="small" style="margin:0">Usa la voz japonesa del iPhone. Para que suene más natural: Ajustes → Accesibilidad → Contenido leído → Voces → Japonés, y descarga «Kyoko (mejorada)» u «Otoya (mejorada)».</p>
     <div class="small" style="font-weight:600;color:var(--ink)">Voces japonesas que deja usar tu iPhone (${jaVoices.length}):</div>
@@ -632,7 +710,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v2 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v3 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
@@ -647,8 +725,8 @@ document.addEventListener('click', e => {
     stage: () => stageSheet(val),
     item: () => { const [sid, iid] = val.split('|'), s = STAGES.find(x => x.id === sid); unsheet(); startItem(s, s.items.find(i => i.id === iid)); },
     kanji: () => kanjiSheet(val),
-    unsheet, settings: settingsSheet,
-    say: () => say(val),
+    unsheet, settings: () => { settingsSheet(); if (elKey() && !elList.length) elLoadVoices().then(() => $('#sheet').classList.contains('on') && settingsSheet()).catch(() => {}); },
+    say: () => { seqTok++; say(val); }, say2: () => { seqTok++; say(val, 1); },
     quit: () => { if (view && view.qs && view.i > 2 && !confirm('¿Salir? Lo que has respondido ya cuenta.')) return; close(); },
     close,
     ans: () => view.answer(+val), nextq: () => view.next(),
@@ -658,6 +736,21 @@ document.addEventListener('click', e => {
     gq: () => view.go(),
     cpick: () => view.pick(+val), ro: () => { view.ro = !view.ro; render(); }, convdone: () => view.done(),
     upick: () => view.pickU(+val), udone: () => view.done(),
+    elsave: async () => {
+      ls('dj-el-key', $('#elkey').value.trim() || null); const m = $('#elMsg');
+      if (!elKey()) { elList = []; settingsSheet(); return; }
+      m.textContent = 'Comprobando…';
+      try { await elLoadVoices(); if (!elVoice() && elList[0]) ls('dj-el-va', elList[0].id); settingsSheet(); }
+      catch (e) { m.textContent = /40[13]/.test(e.message) ? 'La clave no sirve o no tiene permiso para ver voces (activa «Voices: read» al crearla).' : 'No se pudo conectar (' + e.message.slice(2) + ').'; }
+    },
+    elpick: () => { const [w, id] = val.split('|'); ls(w === 'A' ? 'dj-el-va' : 'dj-el-vb', id); settingsSheet(); say('こんにちは。にほんごを べんきょう しましょう。', w === 'B'); },
+    eltest: async () => { const old = ls('dj-el-va'); ls('dj-el-va', val); const tmp = ls('dj-el-vb'); ls('dj-el-vb', val); try { await say('こんにちは。にほんごを べんきょう しましょう。'); } finally { ls('dj-el-va', old); ls('dj-el-vb', tmp); } },
+    eldl: async () => {
+      const m = $('#dlMsg'), list = allClips().filter(c => !c[1] || ls('dj-el-vb')); let n = 0, fail = 0, i = 0;
+      const work = async () => { while (i < list.length) { const [t, alt] = list[i++]; try { await elClip(t, elVoice(alt)); } catch (e) { fail++; if (/40[123]|429/.test(e.message)) { i = list.length; m.textContent = 'ElevenLabs ha dicho que no (' + e.message.slice(2) + '). Puede que se hayan acabado los créditos del mes.'; return; } } n++; if (m.isConnected) m.textContent = 'Descargando… ' + n + ' de ' + list.length; } };
+      await Promise.all([work(), work()]);
+      if (m.isConnected && !/dicho/.test(m.textContent)) m.textContent = '¡Listo! ' + (n - fail) + ' audios en el móvil' + (fail ? ' (' + fail + ' fallaron: vuelve a pulsar)' : '') + ' · ' + (+(ls('dj-el-used') || 0)) + ' caracteres usados.';
+    },
     voice: () => { ls('dj-voice', val); pickVoice(); say('こんにちは。わたしの こえは どうですか。'); settingsSheet(); },
     rate: () => { ls('dj-rate', val); say('こんにちは。にほんごを べんきょう しましょう。'); settingsSheet(); },
     romaji: () => { S.set.romaji = val; save(); settingsSheet(); },
