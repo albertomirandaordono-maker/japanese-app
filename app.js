@@ -104,16 +104,18 @@ function srsAnswer(id, good) {
 
 // ===== Voz =====
 let voice = null;
+let jaVoices = [];
 function pickVoice() {
-  const vs = (speechSynthesis.getVoices() || []).filter(v => /^ja/i.test(v.lang));
-  voice = vs.find(v => /premium|enhanced|mejorad/i.test(v.name)) || vs.find(v => /kyoko|otoya|o-ren|hattori/i.test(v.name)) || vs[0] || null;
+  jaVoices = (speechSynthesis.getVoices() || []).filter(v => /^ja/i.test(v.lang));
+  const mine = ls('dj-voice'), vs = jaVoices;
+  voice = (mine && vs.find(v => v.voiceURI === mine)) || vs.find(v => /premium|enhanced|mejorad|mejorada/i.test(v.name + ' ' + v.voiceURI)) || vs.find(v => /kyoko|otoya|o-ren|hattori/i.test(v.name)) || vs[0] || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function say(t) {
   if (!('speechSynthesis' in window) || !t) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(String(t).replace(/〜/g, ''));
-  u.lang = 'ja-JP'; if (voice) u.voice = voice; u.rate = 0.85;
+  u.lang = 'ja-JP'; try { if (voice) u.voice = voice; } catch (_) {} u.rate = +(ls('dj-rate') || 0.85);
   speechSynthesis.speak(u);
 }
 
@@ -624,10 +626,13 @@ function settingsSheet() {
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
     <h3 style="font-size:16px">Voz</h3>
     <p class="small" style="margin:0">Usa la voz japonesa del iPhone. Para que suene más natural: Ajustes → Accesibilidad → Contenido leído → Voces → Japonés, y descarga «Kyoko (mejorada)» u «Otoya (mejorada)».</p>
-    <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz${voice ? ' · ' + esc(voice.name) : ''}</button>
+    <div class="small" style="font-weight:600;color:var(--ink)">Voces japonesas que deja usar tu iPhone (${jaVoices.length}):</div>
+    <div class="list">${jaVoices.length ? jaVoices.map(v => `<button class="it ${voice && v.voiceURI === voice.voiceURI ? 'next' : ''}" data-a="voice" data-v="${esc(v.voiceURI)}"><span class="ic">${voice && v.voiceURI === voice.voiceURI ? '✓' : '声'}</span><span style="flex:1;min-width:0"><span style="display:block;font-weight:600">${esc(v.name)}</span><span class="small">${/premium|enhanced|mejorad/i.test(v.name + ' ' + v.voiceURI) ? 'Mejorada' : 'Básica'}${v.localService ? '' : ' · en línea'}</span></span></button>`).join('') : '<div class="small">Ninguna todavía: cierra la app del todo y vuelve a abrirla.</div>'}</div>
+    <div class="fld">Velocidad<div class="seg">${[['0.7', 'Lenta'], ['0.85', 'Normal'], ['1', 'Natural']].map(([k, l]) => `<button data-a="rate" data-v="${k}" class="${(ls('dj-rate') || '0.85') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v1 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v2 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
@@ -653,6 +658,8 @@ document.addEventListener('click', e => {
     gq: () => view.go(),
     cpick: () => view.pick(+val), ro: () => { view.ro = !view.ro; render(); }, convdone: () => view.done(),
     upick: () => view.pickU(+val), udone: () => view.done(),
+    voice: () => { ls('dj-voice', val); pickVoice(); say('こんにちは。わたしの こえは どうですか。'); settingsSheet(); },
+    rate: () => { ls('dj-rate', val); say('こんにちは。にほんごを べんきょう しましょう。'); settingsSheet(); },
     romaji: () => { S.set.romaji = val; save(); settingsSheet(); },
     bossany: () => { S.set.bossAny = val === '1'; save(); settingsSheet(); render(); },
     savekey: async () => {
