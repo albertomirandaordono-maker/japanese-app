@@ -1,7 +1,7 @@
 'use strict';
 // Dojo · app de japonés (N5). Todo vive en el móvil (localStorage) y, con la clave de GitHub,
 // se guarda una copia en daily-score-datos y los minutos llegan a Daily Score.
-const { CARDS, STAGES, RANKS, GRAMMAR, CONVS, CULTURE, KJ, KANA_ROWS } = JP;
+const { CARDS, STAGES, RANKS, GRAMMAR, CONVS, CULTURE, LOGIC, KJ, KANA_ROWS } = JP;
 const REPO = 'albertomirandaordono-maker/daily-score-datos';
 const API = 'https://api.github.com/repos/' + REPO + '/contents/';
 const BACKUP = 'data/japones.json';
@@ -179,6 +179,7 @@ function allClips() {
   const m = new Map(), add = (t, alt) => { t = clean(t); if (t) m.set((alt ? 'B' : 'A') + t, [t, !!alt]); };
   for (const id in CARDS) { const c = CARDS[id]; add(c.t === 'kana' ? c.ch : c.t === 'vocab' ? c.kana : c.wk); }
   for (const g of Object.values(GRAMMAR)) g.ex.forEach(e => add(e[0]));
+  for (const s of STAGES) for (const i of s.items) if (i.words) i.words.forEach(w => add(w[0]));
   for (const c of Object.values(CONVS)) for (const l of c.lines) { if (l.w === 'me') l.o.forEach(o => add(o[0], 1)); else add(l.jp); }
   add('こんにちは。にほんごを べんきょう しましょう。');
   return [...m.values()];
@@ -259,10 +260,12 @@ $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') unshee
 function beltSvg(col) {
   return `<svg width="100%" height="26" viewBox="0 0 350 26" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="7" width="350" height="12" rx="3" fill="${col}" stroke="#CFC6B8"/><rect x="150" y="2" width="40" height="22" rx="4" fill="${col}" stroke="#CFC6B8"/></svg>`;
 }
-function itemIcon(i) { return { kana: 'あ', vocab: '語', kanji: '字', gram: '文', conv: '話', cult: '和' }[i.type] || '・'; }
+function itemIcon(i) { return { kana: 'あ', vocab: '語', kanji: '字', gram: '文', conv: '話', cult: '和', read: '読', krev: '復', logic: '理' }[i.type] || '・'; }
 function itemSub(i) {
   if (i.cards) return i.cards.length + (i.type === 'kana' ? ' caracteres' : i.type === 'kanji' ? ' kanji' : ' palabras');
-  return { gram: 'Píldora de gramática', conv: 'Conversación en situación', cult: 'Cápsula de cultura · 2 min' }[i.type];
+  if (i.type === 'read') return 'Lectura · ' + i.words.length + ' palabras de verdad';
+  if (i.type === 'krev') return 'Repaso de todo lo aprendido · ' + Math.min(24, i.pool.length * 2) + ' preguntas';
+  return { gram: 'Píldora de gramática', conv: 'Conversación en situación', cult: 'Cápsula de cultura · 2 min', logic: 'Cómo funciona · ' + (LOGIC[i.id.slice(2)] || {}).min + ' min' }[i.type];
 }
 function vHoy() {
   const t = today(), d = parseD(t), s = curStage(), pr = stageProg(s), r = rank(), nx = nextItem(s), due = dueList().length;
@@ -398,6 +401,12 @@ function cardFace(c, big) {
 }
 let qctx = []; // tarjetas de la lección en curso: se usan primero como opciones falsas
 function distract(c, key, n) {
+  if (c.t === 'kana') {
+    const known = Object.values(CARDS).filter(x => x.t === 'kana' && x.s === c.s && x.id !== c.id && (S.cards[x.id] || qctx.includes(x.id)) && key(x) !== key(c));
+    const inLesson = shuffle(known.filter(x => qctx.includes(x.id))), rest = shuffle(known.filter(x => !qctx.includes(x.id)));
+    rest.sort((a, b) => (b.ro.length === c.ro.length) - (a.ro.length === c.ro.length));
+    return [...new Set([...inLesson, ...rest].map(key))].slice(0, n);
+  }
   const near = [...new Set(shuffle(qctx.filter(id => id !== c.id && CARDS[id] && CARDS[id].t === c.t).map(id => key(CARDS[id]))))].filter(v => v !== key(c));
   if (near.length >= n) return near.slice(0, n);
   let pool = Object.values(CARDS).filter(x => x.t === c.t && x.id !== c.id && (c.t !== 'kana' || x.s === c.s));
@@ -410,9 +419,10 @@ function distract(c, key, n) {
 function makeQ(id, mode) {
   const c = CARDS[id]; let q;
   if (c.t === 'kana') {
-    if (mode === 'rev') q = { prompt: `<div style="font-family:var(--hd);font-size:56px;font-weight:700">${c.ro}</div><div class="small">¿Cuál es?</div>`, ans: c.ch, opts: distract(c, x => x.ch, 3), jpo: true };
+    if (mode === 'listen') q = { prompt: `<button class="au" data-a="say" data-v="${c.ch}" aria-label="Escuchar otra vez" style="width:84px;height:84px">${ICON.au}</button><div class="small">Escucha y elige el carácter</div>`, ans: c.ch, opts: distract(c, x => x.ch, 3), jpo: true, listen: true, noAu: true };
+    else if (mode === 'rev') q = { prompt: `<div style="font-family:var(--hd);font-size:56px;font-weight:700">${c.ro}</div><div class="small">¿Cuál es?</div>`, ans: c.ch, opts: distract(c, x => x.ch, 3), jpo: true };
     else q = { prompt: cardFace(c), ans: c.ro, opts: distract(c, x => x.ro, 3) };
-    q.say = c.ch;
+    q.say = c.ch; q.noAu = true; // el audio llega al responder: antes sería chivarse
   } else if (c.t === 'vocab') {
     if (mode === 'rev') q = { prompt: `<div style="font-family:var(--hd);font-size:30px;font-weight:700">${esc(c.es)}</div><div class="small">¿Cómo se dice?</div>`, ans: c.jp, opts: distract(c, x => x.jp, 3), jpo: true };
     else q = { prompt: cardFace(c), ans: c.es, opts: distract(c, x => x.es, 3) };
@@ -441,7 +451,7 @@ function quiz(opts) {
       : `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.x}</button><div class="bar" style="flex:1;height:10px"><i style="width:${pct}%"></i></div><span style="font-weight:600;font-size:14px">${v.i + 1}/${total()}</span></div>
          <div class="row sp"><span class="small">${esc(opts.label)}</span>${v.combo >= 3 ? `<span class="combo pop">Combo ×${v.combo}</span>` : ''}</div>`;
     const card = `<div class="q" style="${boss ? 'color:var(--ink);min-height:200px;flex:none' : ''}">${q.prompt}
-      ${q.say && v.picked == null ? `<button class="au" data-a="say" data-v="${esc(q.say)}" aria-label="Escuchar">${ICON.au}</button>` : ''}
+      ${q.say && !q.noAu && v.picked == null ? `<button class="au" data-a="say" data-v="${esc(q.say)}" aria-label="Escuchar">${ICON.au}</button>` : ''}
       ${v.picked != null ? feedback(q) : ''}</div>`;
     const os = `<div class="opts">${q.opts.map((o, k) => {
       const cls = v.picked == null ? '' : o === q.ans ? 'good' : k === v.picked ? 'bad' : '';
@@ -454,6 +464,7 @@ function quiz(opts) {
     const c = CARDS[q.id], good = q.opts[v.picked] === q.ans;
     let extra = '';
     if (c && c.t === 'kanji') extra = `<div class="bridge" style="margin-top:6px">${bridge(c)}</div>`;
+    else if (c && c.t === 'kana' && !good && (c.mn || c.tip)) extra = `<div class="bridge" style="margin-top:6px">${c.mn ? `<b>Truco:</b> ${esc(c.mn)}` : ''}${c.tip ? `${c.mn ? '<br>' : ''}<b>Pista:</b> ${esc(c.tip)}` : ''}</div>`;
     else if (c && c.tip && !good) extra = `<div class="bridge" style="margin-top:6px"><b>Pista:</b> ${esc(c.tip)}</div>`;
     else if (c && c.t === 'vocab') extra = `<div class="small" style="margin-top:4px"><span class="jp">${c.jp}</span>${c.kana !== c.jp ? ' · <span class="jp">' + c.kana + '</span>' : ''} · ${esc(c.ro)} · ${esc(c.es)}</div>`;
     else if (q.ex) extra = `<div class="small" style="margin-top:4px">${esc(q.ex)}</div>`;
@@ -474,6 +485,7 @@ function quiz(opts) {
     save(true); render();
     if (!good) { const el = document.querySelector('.q'); el && el.classList.add('shake'); }
   };
+  v.after = () => { const q = v.qs[v.i]; if (!v.end && q && q.listen && v.picked == null && v.heard !== v.i) { v.heard = v.i; setTimeout(() => say(q.say), 250); } };
   v.next = () => {
     v.picked = null; v.i++;
     if ((opts.lives && (v.lives <= 0 || v.right >= opts.needed)) || v.i >= total()) v.end = true;
@@ -515,7 +527,7 @@ function startLesson(stage, item) {
     const c = CARDS[ids[v.i]];
     let body = '';
     if (c.t === 'kana') body = `<div class="big jp" style="font-family:var(--jp);font-size:84px">${c.ch}</div><div style="font-family:var(--hd);font-size:26px;font-weight:700">${c.ro}</div>
-      <button class="au" data-a="say" data-v="${c.ch}" aria-label="Escuchar">${ICON.au}</button>${c.tip ? `<div class="bridge"><b>Pista:</b> ${esc(c.tip)}</div>` : ''}
+      <button class="au" data-a="say" data-v="${c.ch}" aria-label="Escuchar">${ICON.au}</button>${c.mn ? `<div class="bridge"><b>Truco:</b> ${esc(c.mn)}</div>` : ''}${c.tip ? `<div class="bridge"><b>Pista:</b> ${esc(c.tip)}</div>` : ''}
       <canvas class="trace" id="trace" width="560" height="560" aria-label="Practica el trazo de ${c.ch}"></canvas><div class="row" style="gap:8px"><span class="small">Repásalo con el dedo</span><button class="pill" data-a="clear" style="background:var(--bg)">Borrar</button></div>`;
     else if (c.t === 'vocab') body = `${cardFace(c)}<div style="font-family:var(--hd);font-size:24px;font-weight:700;margin-top:6px">${esc(c.es)}</div><button class="au" data-a="say" data-v="${esc(c.kana)}" aria-label="Escuchar">${ICON.au}</button>`;
     else body = `<div class="big" style="font-size:110px">${c.k}</div><div style="font-family:var(--hd);font-size:24px;font-weight:700">${esc(c.es)}</div>
@@ -531,7 +543,14 @@ function startLesson(stage, item) {
     if (v.i < ids.length - 1) { v.i++; render(); return; }
     // Fase de preguntas: cada tarjeta una vez en cada sentido
     qctx = ids;
-    const qs = [...shuffle(ids).map(id => Object.assign(makeQ(id, 'fwd'), { mode: 'fwd' })), ...shuffle(ids).map(id => Object.assign(makeQ(id, 'rev'), { mode: 'rev' }))];
+    const Q = (id, m) => Object.assign(makeQ(id, m), { mode: m });
+    let qs;
+    if (item.type === 'kana') {
+      // 5 veces cada kana nuevo (ver, oír, escribir) y unos cuantos de los que ya sabías
+      const old = pick(Object.keys(S.cards).filter(id => CARDS[id] && CARDS[id].t === 'kana' && CARDS[id].s === CARDS[ids[0]].s && !ids.includes(id)), 4);
+      qs = [...shuffle(ids).map(id => Q(id, 'fwd')), ...shuffle([...ids.map(id => Q(id, 'listen')), ...ids.map(id => Q(id, 'rev'))]),
+        ...shuffle([...ids.map(id => Q(id, 'fwd')), ...ids.map(id => Q(id, 'listen')), ...old.map(id => Q(id, ['fwd', 'rev', 'listen'][Math.floor(Math.random() * 3)]))])];
+    } else qs = [...shuffle(ids).map(id => Q(id, 'fwd')), ...shuffle(ids).map(id => Q(id, 'rev'))];
     view = quiz({ label: item.title, qs, end: vv => {
       if (!S.done[item.id]) { ids.forEach(srsLearn); S.done[item.id] = Date.now(); addXp(20); save(); }
       return resultView({ k: '新', t: 'Lección completada' }, [['Aprendido', ids.length + ' ' + itemSub(item).split(' ').slice(1).join(' ')], ['Aciertos', vv.right + ' de ' + (vv.right + vv.wrong)], ['Primer repaso', 'mañana']], nextLabel(stage));
@@ -540,7 +559,12 @@ function startLesson(stage, item) {
   };
   open(v);
 }
-function nextLabel(stage) { const n = nextItem(stage); return n ? `<div class="small">Siguiente: ${esc(n.title)}</div>` : `<div class="small" style="color:var(--red);font-weight:700">¡Etapa completada! Te espera ${esc(stage.boss)}.</div>`; }
+function nextLabel(stage) {
+  const nToday = Object.values(S.done).filter(ts => typeof ts === 'number' && ymd(new Date(ts)) === today()).length;
+  const pace = nToday >= 4 ? `<div class="note" style="text-align:left">Hoy ya llevas ${nToday} pasos. Para que se quede, mejor parar aquí o hacer el repaso: mañana la app te lo vuelve a preguntar.</div>` : '';
+  return pace + nextLabel0(stage);
+}
+function nextLabel0(stage) { const n = nextItem(stage); return n ? `<div class="small">Siguiente: ${esc(n.title)}</div>` : `<div class="small" style="color:var(--red);font-weight:700">¡Etapa completada! Te espera ${esc(stage.boss)}.</div>`; }
 function setupTrace() {
   const cv = $('#trace'); if (!cv) return;
   const ctx = cv.getContext('2d');
@@ -572,6 +596,31 @@ function startWrite() {
   v.reveal = () => { const cv = $('#trace'); v.img = cv && cv.getContext('2d').getImageData(0, 0, 560, 560); v.show = true; say(CARDS[ids[v.i]].ch); render(); };
   v.nextW = () => { if (v.i < ids.length - 1) { v.i++; v.show = false; addXp(3); render(); } else { addXp(3); close(); toast('¡Buen trazo!'); } };
   open(v);
+}
+// Leer palabras de verdad con los kana que ya sabes
+function startRead(stage, item) {
+  const W = item.words, all = W.map(w => w[0]);
+  const qf = w => ({ id: item.id, mode: 'r' + w[0], prompt: `<div class="jp" style="font-size:${w[0].length > 5 ? 40 : 56}px;font-weight:700">${w[0]}</div><div class="small">¿Cómo se lee?</div>`,
+    ans: w[1], opts: shuffle([w[1], ...pick(W.filter(x => x !== w).map(x => x[1]), 3)]), ex: w[0] + ' = ' + w[1] + ' · «' + w[2] + '»', say: w[0], noAu: true });
+  const ql = w => ({ id: item.id, mode: 'l' + w[0], prompt: `<button class="au" data-a="say" data-v="${esc(w[0])}" aria-label="Escuchar otra vez" style="width:84px;height:84px">${ICON.au}</button><div class="small">Escucha y elige la palabra</div>`,
+    ans: w[0], opts: shuffle([w[0], ...pick(all.filter(x => x !== w[0]), 3)]), jpo: true, listen: true, noAu: true, say: w[0], ex: w[1] + ' · «' + w[2] + '»' });
+  qctx = [];
+  open(quiz({ label: item.title, qs: [...shuffle(W).map(qf), ...shuffle(W).map(ql)], end: vv => {
+    if (!S.done[item.id]) { S.done[item.id] = Date.now(); addXp(20); save(); }
+    return resultView({ k: '読', t: '¡Ya lees japonés!' }, [['Palabras leídas', W.length + ''], ['Aciertos', vv.right + ' de ' + (vv.right + vv.wrong)]], 'Volver al dojo', nextLabel(stage));
+  } }));
+}
+// Repaso de todos los kana aprendidos hasta ahora, con más peso para los últimos
+function startKrev(stage, item) {
+  const pool = item.pool, recent = pool.slice(-8), n = Math.min(24, pool.length * 2);
+  const ids = [...shuffle(recent), ...shuffle(pool), ...shuffle(pool)].slice(0, n);
+  qctx = pool;
+  open(quiz({ label: item.title, qs: ids.map((id, k) => Object.assign(makeQ(id, ['fwd', 'listen', 'rev'][k % 3]), { mode: ['fwd', 'listen', 'rev'][k % 3] })),
+    onAnswer: (q, good) => { if (!good && S.cards[q.id]) srsAnswer(q.id, false); },
+    end: vv => {
+      if (!S.done[item.id]) { S.done[item.id] = Date.now(); addXp(30); save(); }
+      return resultView({ k: '復', t: 'Repaso completado' }, [['Aciertos', vv.right + ' de ' + (vv.right + vv.wrong)], ['Mejor combo', '×' + vv.best], ['Fallados', vv.wrong ? 'vuelven mañana' : 'ninguno']], 'Volver al dojo', nextLabel(stage));
+    } }));
 }
 // Píldora de gramática
 function startGram(stage, item) {
@@ -627,19 +676,20 @@ function startConv(stage, item) {
 }
 // Cápsula de cultura
 function startCult(stage, item) {
-  const u = CULTURE[item.id.slice(2)], v = { a: null };
-  v.render = () => `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.back}</button><div><div class="k">Cultura · ${esc(u.charm)} · ${u.min} min</div><h1 style="font-size:22px">${esc(u.t)}</h1></div></div>
+  const lg = item.type === 'logic', u = lg ? LOGIC[item.id.slice(2)] : CULTURE[item.id.slice(2)], v = { a: null };
+  v.render = () => `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.back}</button><div><div class="k">${lg ? 'Cómo funciona el japonés' : 'Cultura · ' + esc(u.charm)} · ${u.min} min</div><h1 style="font-size:22px">${esc(u.t)}</h1></div></div>
     ${u.s.map(([h, p]) => `<div class="card"><h3 style="font-size:16px;margin-bottom:4px" class="${/[぀-ヿ一-鿿]/.test(h) ? 'jp' : ''}">${esc(h)}</h3><div style="line-height:1.5">${esc(p)}</div></div>`).join('')}
     <div class="card dark" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:600">Mini-reto: ${esc(u.q[0])}</div>
       ${v.opts.map(k => `<button class="opt" data-a="upick" data-v="${k}" style="background:${v.a === k ? (k === 0 ? 'var(--ind)' : 'var(--red)') : '#3A3530'};border-color:transparent;color:#fff;font-size:15px">${esc(u.q[1][k])}</button>`).join('')}
       ${v.a != null ? `<div class="small" style="color:#CFC6B8">${v.a === 0 ? '¡Exacto! ' : 'Casi. '}${esc(u.q[2])}</div>` : ''}</div>
-    ${v.a === 0 ? `<button class="btn" data-a="udone">Ganar el amuleto お守り de ${esc(u.charm)}</button>` : ''}`;
+    ${v.a === 0 ? `<button class="btn" data-a="udone">${lg ? 'Entendido' : 'Ganar el amuleto お守り de ' + esc(u.charm)}</button>` : ''}`;
   v.opts = shuffle(u.q[1].map((o, k) => k));
   v.pickU = k => { v.a = k; render(); };
   v.done = () => {
     const first = !S.done[item.id];
     if (first) { S.done[item.id] = Date.now(); addXp(20); }
-    save(); view = { render: () => resultView({ k: '守', t: first ? 'Amuleto conseguido' : 'Cápsula repasada' }, [['Amuleto', 'お守り de ' + u.charm], ['XP', first ? '+20' : '+0']], 'Volver al dojo', nextLabel(stage)) }; render();
+    save(); view = { render: () => lg ? resultView({ k: '理', t: 'Ya sabes cómo funciona' }, [['Tema', u.t], ['XP', first ? '+20' : '+0']], 'Volver al dojo', nextLabel(stage))
+      : resultView({ k: '守', t: first ? 'Amuleto conseguido' : 'Cápsula repasada' }, [['Amuleto', 'お守り de ' + u.charm], ['XP', first ? '+20' : '+0']], 'Volver al dojo', nextLabel(stage)) }; render();
   };
   open(v);
 }
@@ -665,7 +715,7 @@ function startBoss(stageId) {
     } }));
 }
 function startItem(stage, item) {
-  ({ kana: startLesson, vocab: startLesson, kanji: startLesson, gram: startGram, conv: startConv, cult: startCult })[item.type](stage, item);
+  ({ kana: startLesson, vocab: startLesson, kanji: startLesson, gram: startGram, conv: startConv, cult: startCult, logic: startCult, read: startRead, krev: startKrev })[item.type](stage, item);
 }
 function startNext() { const s = curStage(), n = nextItem(s); if (n && unlocked(s)) startItem(s, n); else if (!n) { tab = 'mapa'; render(); stageSheet(s.id); } }
 
@@ -716,7 +766,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v6 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v7 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====

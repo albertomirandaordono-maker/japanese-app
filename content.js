@@ -46,6 +46,128 @@ const KANA_TIPS = {
   'k:u': 'ウ (u) es una ワ con un palito encima.'
 };
 
+// Trucos visuales (mnemotecnia) para recordar cada kana: una imagen que une la forma con el sonido
+const MNEMO = {
+  'h:a': 'Una cruz clavada en una «a» redonda: al verla dices «¡Ah!».', 'h:i': 'Dos palitos de incienso, uno al lado del otro: i.',
+  'h:u': 'Una persona doblada de dolor con un sombrerito: «¡Uh, qué daño!».', 'h:e': 'Alguien bailando con el brazo fuera que te grita: «¡Eh!».',
+  'h:o': 'Como あ pero con una pelota a la derecha: una pelota de gOlf.',
+  'h:ka': 'Un karateka dando una patada (la rayita de la derecha): ¡ka!', 'h:ki': 'Una llave antigua con dos dientes: en inglés key, «ki».',
+  'h:ku': 'El pico abierto de un cuco: ¡ku, ku!', 'h:ke': 'Una puerta con un palito al lado: una K torcida, ke.',
+  'h:ko': 'Dos rayas, una encima de otra: la colcha y el colchón de la cama (ko).',
+  'h:sa': 'Un samurái con la espada cruzada por delante: sa.', 'h:shi': 'Un anzuelo de pesca: «¡Sí, pican!» → shi.',
+  'h:su': 'Un columpio con un nudo en la cuerda: su-be y baja.', 'h:se': 'Una silla vista de lado, con su respaldo: se sienta.',
+  'h:so': 'Un zigzag como el que hace un sonido al viajar: so.',
+  'h:ta': 'Una «t» con dos rayitas al lado (こ): t + a = ta.', 'h:chi': 'Parece un número 5: «cinco chicos» → chi.',
+  'h:tsu': 'Una ola tumbada: la ola de un tsunami.', 'h:te': 'Una mano estirada pidiendo algo: «te» significa mano.',
+  'h:to': 'El dedo gordo del pie con una astilla clavada: «¡to-ca, cómo duele!».',
+  'h:na': 'Alguien rezando de rodillas junto a una cruz… y no pide nada: na.', 'h:ni': 'Un palito mirando dos rayas: «ni una ni dos».',
+  'h:nu': 'Unos fideos (noodles) enredados con sus palillos: nu.', 'h:ne': 'Un gato (neko) tumbado con la cola enroscada: ne.',
+  'h:no': 'Una señal de prohibido redonda: ¡NO!',
+  'h:ha': 'Una H con una «a» pequeñita al lado: ha. ¡Ja, ja!', 'h:hi': 'Una sonrisa enorme de oreja a oreja: ¡hi, hi, hi!',
+  'h:fu': 'El monte Fuji con nubecitas alrededor: fu.', 'h:he': 'La cima de una montaña: «¡He llegado!».',
+  'h:ho': 'Un hotel: como は, pero con una planta más (otra raya).',
+  'h:ma': 'Un mástil con dos velas y un nudo abajo: ma-r.', 'h:mi': 'Parece un 21 enredado: «mi» número de la suerte.',
+  'h:mu': 'Una vaca con un cuerno torcido: ¡muuu!', 'h:me': 'Un ojo con una rayita: «me» significa ojo.',
+  'h:mo': 'Un anzuelo con dos cortes para pescar más (mo) peces.',
+  'h:ya': 'Un yak con sus cuernos y su cola: ya.', 'h:yu': 'Un pez nadando en el agua caliente del onsen: «yu» es agua caliente.',
+  'h:yo': 'Un yo-yo colgando de un dedo: yo.',
+  'h:ra': 'Una rana sentada con una gorra (la rayita de arriba): ra.', 'h:ri': 'Dos ríos que caen en paralelo: ri.',
+  'h:ru': 'Una ruta que acaba en una rotonda (el lazo): ru.', 'h:re': 'Un remero con la pierna estirada hacia fuera: re.',
+  'h:ro': 'Como る pero sin lazo: se le ha roto → ro.',
+  'h:wa': 'Un cisne nadando en el agua (water): wa.', 'h:wo': 'Alguien saliendo disparado: «¡wo-oh!». Suena «o».',
+  'h:n': 'Una «n» minúscula escrita muy deprisa: n.',
+  'k:a': 'Un hacha (axe) vista de lado: a.', 'k:i': 'Una «I» mayúscula que se ha caído un poco: i.',
+  'k:u': 'Como う, pero cuadrada: una U con tejado.', 'k:e': 'Una viga de hierro, como una «E» tumbada: e.',
+  'k:o': 'Como お sin la pelota: una cruz con una pierna, o.',
+  'k:ka': 'Como か sin la rayita: el karateka, ahora más serio.', 'k:ki': 'La llave (key) de き, sin la parte de abajo.',
+  'k:ku': 'El pico abierto del cuco, ahora más recto: ku.', 'k:ke': 'Una «K» tumbada e inclinada: ke.',
+  'k:ko': 'Una esquina de la cocina: dos lados de un cuadrado, ko.',
+  'k:sa': 'Un sable con su empuñadura: sa.', 'k:shi': 'Una cara sonriendo de lado; las rayitas, tumbadas: shi.',
+  'k:su': 'Alguien con las piernas abiertas dando un super salto: su.', 'k:se': 'Como せ, pero sin el suelo: se sienta.',
+  'k:so': 'Una aguja que cose (sew) de arriba abajo: so.',
+  'k:ta': 'Una ク con una rayita dentro: ta.', 'k:chi': 'Un chico con los brazos abiertos: chi.',
+  'k:tsu': 'Tres gotas que caen de pie, como un tsunami: tsu.', 'k:te': 'Una mesa con un tejadillo encima: te.',
+  'k:to': 'Un tótem: un palo con una rayita: to.',
+  'k:na': 'Una cruz inclinada: «nada» que ver con una t, na.', 'k:ni': 'Dos rayas: «ni» significa dos (二).',
+  'k:nu': 'Unos palillos cogiendo fideos (noodles): nu.', 'k:ne': 'Como ね pero recto y sin lazo: ne.',
+  'k:no': 'Una sola raya en diagonal: tachado, ¡NO!',
+  'k:ha': 'Dos rayitas separadas, como una carcajada: ¡ha!', 'k:hi': 'Alguien sentado que se ríe: hi.',
+  'k:fu': 'Como ふ simplificado en una sola curva: fu.', 'k:he': 'Igual que へ: la cima de la montaña, ¡he!',
+  'k:ho': 'Una cruz con dos patitas: ho.',
+  'k:ma': 'La cara de mamá de perfil, con su nariz: ma.', 'k:mi': 'Tres rayas: mi, mi, mi (do-re-mi).',
+  'k:mu': 'Un brazo doblado enseñando músculo: mu.', 'k:me': 'Una X con una rayita: un ojo (me) tachado.',
+  'k:mo': 'Como も, pero con la parte de arriba recta: mo.',
+  'k:ya': 'Como や, pero sin el punto: el yak, ya.', 'k:yu': 'Una «U» tumbada de lado: yu.', 'k:yo': 'Una «E» al revés: yo.',
+  'k:ra': 'Como ら, con la gorra recta: ra.', 'k:ri': 'Igual que り: dos ríos, ri.', 'k:ru': 'Dos raíces de árbol: ru.',
+  'k:re': 'La pierna del remero, doblada: re.', 'k:ro': 'Un cuadrado, como una roca: ro.',
+  'k:wa': 'Una ola (wave) que rompe: wa.', 'k:wo': 'Como ワ con una raya extra. Casi no se usa: suena «o».',
+  'k:n': 'Una boca sonriendo de lado: nnn.'
+};
+
+// Cápsulas «Cómo funciona»: la lógica del japonés, antes de cada salto
+const LOGIC = {
+  escritura: { id: 'x:escritura', t: 'Cómo se escribe el japonés', min: 3,
+    s: [['Tres sistemas', 'Hiragana (ひらがな) para palabras japonesas y gramática; katakana (カタカナ) para palabras extranjeras; kanji (漢字) para el significado. Una frase normal los mezcla: 私はコーヒーを飲みます.'],
+        ['Sílabas, no letras', 'Cada kana es una sílaba entera: か = ka. No se deletrea: se lee carácter a carácter. Y solo hay 5 vocales, que suenan igual que en español: a, i, u, e, o. ¡Ventaja para hispanohablantes!'],
+        ['Una tabla de 5 columnas', 'Los kana forman una tabla: las 5 vocales combinadas con k, s, t, n, h, m, y, r, w. Cuando sepas la fila de か (ka, ki, ku, ke, ko), sabrás cómo suena una fila entera.'],
+        ['Cómo vas a aprender', '2 o 3 caracteres por lección, con un truco visual para cada uno. Luego los repites muchas veces, lees palabras de verdad y la app te los vuelve a preguntar los días siguientes. Vale más poco cada día que mucho de golpe.'],
+        ['El romaji', 'El rōmaji es el japonés escrito con nuestras letras. Te ayuda al principio y se irá retirando.']],
+    q: ['¿Qué representa normalmente un kana como か?', ['Una sílaba: ka', 'Una letra: k', 'Una palabra entera'], 'Cada kana es una sílaba.'] },
+  tenten: { id: 'x:tenten', t: 'Las comillas ゛ y el circulito ゜', min: 2,
+    s: [['Un adorno, 25 sonidos', 'Las dos rayitas ゛ (dakuten o «tenten») hacen el sonido más sonoro: か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba.'],
+        ['El circulito ゜', 'Solo va con la fila H: は ha → ぱ pa, ひ hi → ぴ pi, ふ fu → ぷ pu.'],
+        ['Pequeñas rarezas', 'し con comillas es じ (ji). La fila H con comillas suena B: ば = ba. ぢ y づ existen, pero casi no se usan.'],
+        ['Nada nuevo que dibujar', 'Son los mismos kana que ya sabes, con un adorno. Por eso estas lecciones llevan 5 de golpe.']],
+    q: ['Si か es ka, ¿qué es が?', ['ga', 'ka', 'pa'], 'Las comillas convierten la k en g.'] },
+  yoon: { id: 'x:yoon', t: 'Sílabas pegadas, pausas y vocales largas', min: 3,
+    s: [['ゃ, ゅ, ょ pequeñas', 'Una や, ゆ o よ en pequeño se pega al kana anterior y forman una sola sílaba: き + ゃ = きゃ (kya). Compara きや (ki-ya, dos sílabas) con きゃ (kya, una).'],
+        ['La っ pequeña', 'Una つ pequeña no suena: es una pausa que dobla la consonante siguiente. きて (kite) → きって (kitte, sello).'],
+        ['Vocales largas', 'Una vocal escrita dos veces se alarga: おばさん (tía) y おばあさん (abuela). お + う también alarga: とうきょう = Tōkyō. En rōmaji se marca con una rayita: ō.'],
+        ['Por qué importa', 'La duración cambia el significado. Escucha y alarga sin miedo.']],
+    q: ['¿Cómo se lee きって?', ['kitte, con una pausa', 'kitsute', 'kite'], 'La っ pequeña dobla la consonante: kitte.'] },
+  katakana: { id: 'x:katakana', t: 'Katakana: los mismos sonidos, otras formas', min: 2,
+    s: [['Para qué sirve', 'Para palabras extranjeras (コーヒー, café), nombres de fuera (スペイン) y para dar énfasis, como nuestra cursiva.'],
+        ['Los sonidos ya los sabes', 'Cada hiragana tiene su pareja en katakana: あ/ア, か/カ. Solo cambian las formas, más rectas y angulosas.'],
+        ['La raya ー', 'En katakana la vocal larga se escribe con una raya: ケーキ (kēki, tarta), コーヒー (kōhī).'],
+        ['Parejas traicioneras', 'シ (shi) y ツ (tsu), ソ (so) y ン (n) se parecen mucho. La app te dará pistas para no confundirlas.'],
+        ['Tu nombre', 'Los nombres extranjeros se escriben en katakana: アルベルト (Aruberuto).']],
+    q: ['¿Cómo se marca una vocal larga en katakana?', ['Con una raya: ー', 'Con dos rayitas: ゛', 'Repitiendo la vocal'], 'ケーキ: la raya alarga la e.'] },
+  frase: { id: 'x:frase', t: 'La lógica de la frase japonesa', min: 3,
+    s: [['El verbo, al final', 'Primero quién, luego el resto y el verbo al final: わたしは すしを たべます = «yo sushi como».'],
+        ['Partículas: etiquetas', 'Unas palabritas detrás de cada pieza dicen qué papel tiene: は (de qué hablo), を (lo que recibe la acción), に (adónde)… Son como etiquetas pegadas a cada palabra.'],
+        ['Sin artículos ni plurales', 'No hay «el», «la» ni «los». ねこ puede ser «el gato», «un gato» o «gatos». Lo aclara el contexto.'],
+        ['El sujeto se calla', 'Si se entiende, no se dice: すしを たべます ya es «(yo) como sushi».'],
+        ['Educado por defecto', 'Las formas en 〜ます y です son las educadas, las que usarás con desconocidos. Son las que aprenderás primero.']],
+    q: ['¿Dónde va normalmente el verbo?', ['Al final de la frase', 'Al principio', 'Después del sujeto, como en español'], 'Quién, el resto y, al final, el verbo.'] }
+};
+
+// Lecturas: palabras reales escritas solo con los kana que ya conoces · [kana, rōmaji, español]
+const READS = {
+  h: {
+    a: [['あい','ai','amor'],['いえ','ie','casa'],['うえ','ue','arriba'],['あお','ao','azul'],['いいえ','iie','no'],['いう','iu','decir']],
+    ka: [['かお','kao','cara'],['あき','aki','otoño'],['いけ','ike','estanque'],['こえ','koe','voz'],['ここ','koko','aquí'],['きく','kiku','escuchar']],
+    sa: [['すし','sushi','sushi'],['あさ','asa','mañana (temprano)'],['いす','isu','silla'],['しお','shio','sal'],['かさ','kasa','paraguas'],['せき','seki','asiento'],['そこ','soko','ahí']],
+    ta: [['たこ','tako','pulpo'],['くつ','kutsu','zapatos'],['て','te','mano'],['そと','soto','fuera'],['いと','ito','hilo'],['ちかてつ','chikatetsu','metro'],['した','shita','abajo']],
+    na: [['なに','nani','qué'],['いぬ','inu','perro'],['ねこ','neko','gato'],['なつ','natsu','verano'],['くに','kuni','país'],['おかね','okane','dinero'],['きのこ','kinoko','seta']],
+    ha: [['はな','hana','flor / nariz'],['ひと','hito','persona'],['ふね','fune','barco'],['ほし','hoshi','estrella'],['へそ','heso','ombligo'],['ふたつ','futatsu','dos (cosas)'],['ほね','hone','hueso']],
+    ma: [['うみ','umi','mar'],['くも','kumo','nube'],['みみ','mimi','oreja'],['あめ','ame','lluvia'],['むし','mushi','insecto'],['もも','momo','melocotón'],['さしみ','sashimi','sashimi']],
+    ya: [['やま','yama','montaña'],['ゆき','yuki','nieve'],['よむ','yomu','leer'],['へや','heya','habitación'],['ゆめ','yume','sueño'],['やさい','yasai','verdura']],
+    ra: [['さくら','sakura','cerezo'],['よる','yoru','noche'],['いろ','iro','color'],['はれ','hare','soleado'],['くるま','kuruma','coche'],['ふろ','furo','bañera'],['りす','risu','ardilla']],
+    wa: [['わたし','watashi','yo'],['ほん','hon','libro'],['みかん','mikan','mandarina'],['にほん','nihon','Japón'],['かわ','kawa','río'],['せんせい','sensei','profesor'],['ほんを よむ','hon o yomu','leer un libro']],
+    ga: [['かぎ','kagi','llave'],['ごご','gogo','por la tarde'],['かぜ','kaze','viento'],['だれ','dare','quién'],['ぶた','buta','cerdo'],['てんぷら','tenpura','tempura'],['えいご','eigo','inglés'],['でんわ','denwa','teléfono']],
+    kya: [['おちゃ','ocha','té'],['きょう','kyō','hoy'],['しゃしん','shashin','foto'],['きって','kitte','sello (de correos)'],['がっこう','gakkō','escuela'],['とうきょう','Tōkyō','Tokio'],['りょこう','ryokō','viaje']]
+  },
+  k: {
+    ka: [['ケーキ','kēki','tarta'],['ココア','kokoa','cacao (bebida)'],['キウイ','kiui','kiwi'],['カカオ','kakao','cacao (grano)']],
+    ta: [['アイス','aisu','helado'],['テスト','tesuto','examen'],['タクシー','takushī','taxi'],['スキー','sukī','esquí'],['セーター','sētā','jersey'],['スーツ','sūtsu','traje']],
+    na: [['ハート','hāto','corazón'],['テニス','tenisu','tenis'],['ノート','nōto','cuaderno'],['ネクタイ','nekutai','corbata'],['コーヒー','kōhī','café'],['ナイフ','naifu','cuchillo']],
+    ma: [['メモ','memo','nota'],['マスク','masuku','mascarilla'],['ハム','hamu','jamón de York'],['タイム','taimu','tiempo (cronómetro)'],['ユーモア','yūmoa','humor'],['タイヤ','taiya','neumático']],
+    ra: [['ホテル','hoteru','hotel'],['ミルク','miruku','leche'],['ラーメン','rāmen','ramen'],['レモン','remon','limón'],['アメリカ','Amerika','Estados Unidos'],['ワイン','wain','vino']],
+    ga: [['テレビ','terebi','tele'],['ゲーム','gēmu','videojuego'],['パン','pan','pan'],['バス','basu','autobús'],['デザート','dezāto','postre'],['スペイン','Supein','España']],
+    kya: [['メニュー','menyū','menú'],['ジュース','jūsu','zumo'],['シャツ','shatsu','camisa'],['チョコレート','chokorēto','chocolate'],['コンピューター','konpyūtā','ordenador'],['カップ','kappu','taza']]
+  }
+};
+
 // ===== Vocabulario =====
 // [id, japonés, kana, romaji, español]  (si japonés == kana, kana va vacío)
 const V = (id, jp, kana, ro, es) => ({ id: 'v:' + id, jp, kana: kana || jp, ro, es });
@@ -673,66 +795,115 @@ const CULTURE = {
     q: ['¿Qué es el 初詣 (hatsumōde)?', ['La primera visita del año a un santuario', 'Una comida de verano', 'Un tipo de kimono'], 'Visitar un santuario los primeros días del año es la gran tradición de Año Nuevo.'] }
 };
 
+// ===== Tarjetas (todas juntas) =====
+const CARDS = {};
+for (const row of KANA_ROWS) for (const [r, h] of row.k) {
+  CARDS['h:' + r] = { id: 'h:' + r, t: 'kana', s: 'h', ch: h, ro: r, tip: KANA_TIPS['h:' + r] || null, mn: MNEMO['h:' + r] || null };
+  CARDS['k:' + r] = { id: 'k:' + r, t: 'kana', s: 'k', ch: toKata(h), ro: r, tip: KANA_TIPS['k:' + r] || null, mn: MNEMO['k:' + r] || null };
+}
+for (const k in VOCAB) for (const v of VOCAB[k]) CARDS[v.id] = Object.assign({ t: 'vocab' }, v);
+for (const x of KJ) CARDS[x.id] = Object.assign({ t: 'kanji' }, x);
+
 // ===== Etapas =====
 // items: lecciones nuevas (cards), píldoras (g), conversaciones (c), cultura (u)
-const kanaLesson = (script, row) => ({ id: script + ':' + row.id, type: 'kana', title: (script === 'h' ? 'Hiragana · ' : 'Katakana · ') + row.name,
-  cards: row.k.map(([r]) => script + ':' + r) });
-const vocabLesson = (key, title) => ({ id: 'L:' + key, type: 'vocab', title, cards: VOCAB[key].map(v => v.id) });
-const kanjiLesson = (key, title, chars) => ({ id: 'K:' + key, type: 'kanji', title, cards: kj(chars) });
+// Vocabulario y kanji en tandas pequeñas: como mucho 6 palabras o 5 kanji por lección
+const chunks = (a, max) => { const n = Math.ceil(a.length / max), sz = Math.ceil(a.length / n); return Array.from({ length: n }, (_, i) => a.slice(i * sz, (i + 1) * sz)); };
+const vocabLesson = (key, title) => { const p = chunks(VOCAB[key].map(v => v.id), 6);
+  return p.map((cards, i) => ({ id: 'L:' + key + (i ? '.' + (i + 1) : ''), type: 'vocab', title: title + (p.length > 1 ? ` (${i + 1}/${p.length})` : ''), cards })); };
+const kanjiLesson = (key, title, chars) => { const p = chunks(kj(chars), 5);
+  return p.map((cards, i) => ({ id: 'K:' + key + (i ? '.' + (i + 1) : ''), type: 'kanji', title: title + (p.length > 1 ? ` (${i + 1}/${p.length})` : ''), cards })); };
+const logic = id => ({ id: 'x:' + id, type: 'logic', title: LOGIC[id].t });
+// Camino de kana: ['a','i','u'] = lección de 2–3 kana · {read} = leer palabras · {rev} = repaso de todo lo aprendido
+function kanaPath(sc, seq) {
+  const name = sc === 'h' ? 'Hiragana' : 'Katakana', seen = [];
+  return seq.map(x => {
+    if (Array.isArray(x)) { const cards = x.map(r => sc + ':' + r); seen.push(...cards);
+      return { id: 'kn:' + sc + ':' + x.join('-'), type: 'kana', title: name + ' · ' + cards.map(c => CARDS[c].ch).join(' '), cards }; }
+    if (x.read) return { id: 'rd:' + sc + ':' + x.read, type: 'read', title: 'Lee palabras: ' + READS[sc][x.read].slice(0, 2).map(w => w[0]).join(', ') + '…', words: READS[sc][x.read] };
+    if (x.rev) return { id: 'rv:' + sc + ':' + x.rev, type: 'krev', title: 'Repaso: los ' + seen.length + ' ' + name.toLowerCase() + ' que ya sabes', pool: seen.slice() };
+    return x;
+  });
+}
 const gram = id => ({ id, type: 'gram', title: GRAMMAR[id].t });
 const conv = id => ({ id: 'c:' + id, type: 'conv', title: CONVS[id].t });
 const cult = id => ({ id: 'u:' + id, type: 'cult', title: CULTURE[id].t });
 
 const STAGES = [
-  { id: 'tokio', city: 'Tokio', jp: '東京', topic: 'Hiragana', rank: 1, boss: 'El kappa del río Sumida',
-    items: [
-      ...KANA_ROWS.slice(0, 4).map(r => kanaLesson('h', r)), vocabLesson('t1', 'Primeras palabras: saludos'),
-      cult('ojigi'), ...KANA_ROWS.slice(4, 8).map(r => kanaLesson('h', r)), conv('saludos'),
-      ...KANA_ROWS.slice(8).map(r => kanaLesson('h', r)), vocabLesson('t2', 'Palabras en hiragana')] },
-  { id: 'kamakura', city: 'Kamakura', jp: '鎌倉', topic: 'Katakana', rank: 2, boss: 'El Oni de Kamakura',
-    items: [
-      ...KANA_ROWS.slice(0, 4).map(r => kanaLesson('k', r)), vocabLesson('k1', 'Comida y bebida en katakana'), conv('cafe'),
-      ...KANA_ROWS.slice(4, 8).map(r => kanaLesson('k', r)), cult('templo'),
-      ...KANA_ROWS.slice(8).map(r => kanaLesson('k', r)), vocabLesson('k2', 'Cosas y lugares en katakana'), conv('conbini')] },
+  { id: 'tokio', city: 'Tokio', jp: '東京', topic: 'Hiragana, paso a paso', rank: 1, boss: 'El kappa del río Sumida',
+    items: kanaPath('h', [
+      logic('escritura'),
+      ['a', 'i', 'u'], ['e', 'o'], { read: 'a' },
+      ['ka', 'ki', 'ku'], ['ke', 'ko'], { read: 'ka' }, { rev: 1 },
+      ['sa', 'shi', 'su'], ['se', 'so'], { read: 'sa' },
+      ['ta', 'chi', 'tsu'], ['te', 'to'], { read: 'ta' }, { rev: 2 },
+      cult('ojigi'),
+      ['na', 'ni', 'nu'], ['ne', 'no'], { read: 'na' },
+      ['ha', 'hi', 'fu'], ['he', 'ho'], { read: 'ha' }, { rev: 3 },
+      ['ma', 'mi', 'mu'], ['me', 'mo'], { read: 'ma' },
+      ['ya', 'yu', 'yo'], { read: 'ya' },
+      ['ra', 'ri', 'ru'], ['re', 'ro'], { read: 'ra' },
+      ['wa', 'wo', 'n'], { read: 'wa' }, { rev: 4 },
+      ...vocabLesson('t1', 'Primeras palabras: saludos'),
+      logic('tenten'),
+      ['ga', 'gi', 'gu', 'ge', 'go'], ['za', 'ji', 'zu', 'ze', 'zo'], ['da', 'de', 'do'], ['ba', 'bi', 'bu', 'be', 'bo'], ['pa', 'pi', 'pu', 'pe', 'po'], { read: 'ga' }, { rev: 5 },
+      conv('saludos'),
+      logic('yoon'),
+      ['kya', 'kyu', 'kyo', 'sha', 'shu', 'sho'], ['cha', 'chu', 'cho', 'nya', 'nyu', 'nyo'], ['hya', 'hyu', 'hyo', 'mya', 'myu', 'myo'],
+      ['rya', 'ryu', 'ryo', 'gya', 'gyu', 'gyo'], ['ja', 'ju', 'jo', 'bya', 'byu', 'byo', 'pya', 'pyu', 'pyo'], { read: 'kya' }, { rev: 6 },
+      ...vocabLesson('t2', 'Palabras en hiragana')]) },
+  { id: 'kamakura', city: 'Kamakura', jp: '鎌倉', topic: 'Katakana, paso a paso', rank: 2, boss: 'El Oni de Kamakura',
+    items: kanaPath('k', [
+      logic('katakana'),
+      ['a', 'i', 'u'], ['e', 'o'], ['ka', 'ki', 'ku'], ['ke', 'ko'], { read: 'ka' }, { rev: 1 },
+      ['sa', 'shi', 'su'], ['se', 'so'], ['ta', 'chi', 'tsu'], ['te', 'to'], { read: 'ta' }, { rev: 2 },
+      ['na', 'ni', 'nu'], ['ne', 'no'], ['ha', 'hi', 'fu'], ['he', 'ho'], { read: 'na' }, { rev: 3 },
+      cult('templo'),
+      ['ma', 'mi', 'mu'], ['me', 'mo'], ['ya', 'yu', 'yo'], { read: 'ma' },
+      ['ra', 'ri', 'ru'], ['re', 'ro'], ['wa', 'wo', 'n'], { read: 'ra' }, { rev: 4 },
+      ['ga', 'gi', 'gu', 'ge', 'go'], ['za', 'ji', 'zu', 'ze', 'zo'], ['da', 'de', 'do'], ['ba', 'bi', 'bu', 'be', 'bo'], ['pa', 'pi', 'pu', 'pe', 'po'], { read: 'ga' },
+      ['kya', 'kyu', 'kyo', 'sha', 'shu', 'sho', 'cha', 'chu', 'cho'], ['nya', 'nyu', 'nyo', 'hya', 'hyu', 'hyo', 'mya', 'myu', 'myo'],
+      ['rya', 'ryu', 'ryo', 'gya', 'gyu', 'gyo', 'ja', 'ju', 'jo'], ['bya', 'byu', 'byo', 'pya', 'pyu', 'pyo'], { read: 'kya' }, { rev: 5 },
+      ...vocabLesson('k1', 'Comida y bebida en katakana'), conv('cafe'),
+      ...vocabLesson('k2', 'Cosas y lugares en katakana'), conv('conbini')]) },
   { id: 'hakone', city: 'Hakone', jp: '箱根', topic: 'Presentarte: です, は, の', rank: 3, boss: 'El tengu de la montaña',
     items: [
-      vocabLesson('h1', 'Yo, tú y los países'), gram('g:wa'), gram('g:desu'), kanjiLesson('hk1', 'Kanji: persona, día, libro…', '人日本語名学'),
-      vocabLesson('h2', 'Profesiones y familia'), gram('g:ka'), conv('presentar'), gram('g:no'), kanjiLesson('hk2', 'Kanji: vida, niño, mujer…', '生先子女男何友'),
-      vocabLesson('h3', 'Cosas del ryokan'), gram('g:mo'), gram('g:kosoa'), cult('onsen'), conv('ryokan')] },
+      logic('frase'), ...vocabLesson('h1', 'Yo, tú y los países'), gram('g:wa'), gram('g:desu'), ...kanjiLesson('hk1', 'Kanji: persona, día, libro…', '人日本語名学'),
+      ...vocabLesson('h2', 'Profesiones y familia'), gram('g:ka'), conv('presentar'), gram('g:no'), ...kanjiLesson('hk2', 'Kanji: vida, niño, mujer…', '生先子女男何友'),
+      ...vocabLesson('h3', 'Cosas del ryokan'), gram('g:mo'), gram('g:kosoa'), cult('onsen'), conv('ryokan')] },
   { id: 'nagoya', city: 'Nagoya', jp: '名古屋', topic: 'Números, hora y precios', rank: 4, boss: 'El kitsune del mercado',
     items: [
-      vocabLesson('n1', 'Los números'), kanjiLesson('nk1', 'Kanji: del uno al diez', '一二三四五六七八九十'), gram('g:num'),
-      vocabLesson('n2', 'De compras'), kanjiLesson('nk2', 'Kanji: cien, mil, yen…', '百千万円'), gram('g:ikura'), gram('g:kudasai'), cult('dinero'), conv('precio'),
-      vocabLesson('n3', 'La hora'), kanjiLesson('nk3', 'Kanji: hora, mitad, ahora', '時半今午'), gram('g:ji'), conv('hora')] },
+      ...vocabLesson('n1', 'Los números'), ...kanjiLesson('nk1', 'Kanji: del uno al diez', '一二三四五六七八九十'), gram('g:num'),
+      ...vocabLesson('n2', 'De compras'), ...kanjiLesson('nk2', 'Kanji: cien, mil, yen…', '百千万円'), gram('g:ikura'), gram('g:kudasai'), cult('dinero'), conv('precio'),
+      ...vocabLesson('n3', 'La hora'), ...kanjiLesson('nk3', 'Kanji: hora, mitad, ahora', '時半今午'), gram('g:ji'), conv('hora')] },
   { id: 'kioto', city: 'Kioto', jp: '京都', topic: 'Verbos en ます', rank: 5, boss: 'El nue del palacio imperial',
     items: [
-      vocabLesson('k5a', 'Verbos del día a día'), gram('g:masu'), kanjiLesson('kk1', 'Kanji: ir, venir, ver, comer…', '行来見食飲聞読'), gram('g:wo'),
-      vocabLesson('k5b', 'Verbos de acción'), conv('planes'), kanjiLesson('kk2', 'Kanji: escribir, hablar, comprar…', '書話買休出入'),
-      vocabLesson('k5c', 'Templos y rutinas'), gram('g:freq'), gram('g:mashou'), cult('kimono'), conv('kimono')] },
+      ...vocabLesson('k5a', 'Verbos del día a día'), gram('g:masu'), ...kanjiLesson('kk1', 'Kanji: ir, venir, ver, comer…', '行来見食飲聞読'), gram('g:wo'),
+      ...vocabLesson('k5b', 'Verbos de acción'), conv('planes'), ...kanjiLesson('kk2', 'Kanji: escribir, hablar, comprar…', '書話買休出入'),
+      ...vocabLesson('k5c', 'Templos y rutinas'), gram('g:freq'), gram('g:mashou'), cult('kimono'), conv('kimono')] },
   { id: 'nara', city: 'Nara', jp: '奈良', topic: 'Lugares: に, で, あります', rank: 6, boss: 'El gran ciervo dorado',
     items: [
-      vocabLesson('n6a', 'Lugares de la ciudad'), gram('g:ni'), kanjiLesson('rk1', 'Kanji: arriba, abajo, dentro…', '上下中外右左前'), gram('g:de'),
-      vocabLesson('n6b', 'Dónde está: posiciones'), conv('camino'), kanjiLesson('rk2', 'Kanji: detrás y puntos cardinales', '後東西南北間'),
-      vocabLesson('n6c', 'Nara: ciervos y Buda'), gram('g:aru'), gram('g:doko'), cult('shika'), conv('shika')] },
+      ...vocabLesson('n6a', 'Lugares de la ciudad'), gram('g:ni'), ...kanjiLesson('rk1', 'Kanji: arriba, abajo, dentro…', '上下中外右左前'), gram('g:de'),
+      ...vocabLesson('n6b', 'Dónde está: posiciones'), conv('camino'), ...kanjiLesson('rk2', 'Kanji: detrás y puntos cardinales', '後東西南北間'),
+      ...vocabLesson('n6c', 'Nara: ciervos y Buda'), gram('g:aru'), gram('g:doko'), cult('shika'), conv('shika')] },
   { id: 'osaka', city: 'Osaka', jp: '大阪', topic: 'Adjetivos い y な', rank: 7, boss: 'El tanuki glotón de Dōtonbori',
     items: [
-      vocabLesson('o7a', 'Adjetivos い'), gram('g:iadj'), kanjiLesson('ok1', 'Kanji: grande, pequeño, alto…', '大小高安新'), gram('g:adjn'),
-      vocabLesson('o7b', 'Adjetivos な y gustos'), gram('g:naadj'), conv('gustos'), kanjiLesson('ok2', 'Kanji: viejo, largo, blanco…', '古長白多少'),
-      vocabLesson('o7c', 'Comida de Osaka'), gram('g:suki'), cult('hashi'), conv('okonomi')] },
+      ...vocabLesson('o7a', 'Adjetivos い'), gram('g:iadj'), ...kanjiLesson('ok1', 'Kanji: grande, pequeño, alto…', '大小高安新'), gram('g:adjn'),
+      ...vocabLesson('o7b', 'Adjetivos な y gustos'), gram('g:naadj'), conv('gustos'), ...kanjiLesson('ok2', 'Kanji: viejo, largo, blanco…', '古長白多少'),
+      ...vocabLesson('o7c', 'Comida de Osaka'), gram('g:suki'), cult('hashi'), conv('okonomi')] },
   { id: 'hiroshima', city: 'Hiroshima', jp: '広島', topic: 'Forma て y peticiones', rank: 8, boss: 'El dragón del mar interior',
     items: [
-      vocabLesson('h8a', 'Familia y tiempo'), gram('g:te'), kanjiLesson('hk3', 'Kanji: padre, madre, cielo, lluvia', '父母気天雨'), gram('g:kudasai2'),
-      vocabLesson('h8b', 'Transportes'), conv('shinkansen'), kanjiLesson('hk4', 'Kanji: tren, reunirse, tienda, estación', '電車会店駅'),
-      vocabLesson('h8c', 'Pedir cosas'), gram('g:teiru'), gram('g:temo'), cult('tsuru'), conv('foto')] },
+      ...vocabLesson('h8a', 'Familia y tiempo'), gram('g:te'), ...kanjiLesson('hk3', 'Kanji: padre, madre, cielo, lluvia', '父母気天雨'), gram('g:kudasai2'),
+      ...vocabLesson('h8b', 'Transportes'), conv('shinkansen'), ...kanjiLesson('hk4', 'Kanji: tren, reunirse, tienda, estación', '電車会店駅'),
+      ...vocabLesson('h8c', 'Pedir cosas'), gram('g:teiru'), gram('g:temo'), cult('tsuru'), conv('foto')] },
   { id: 'fukuoka', city: 'Fukuoka', jp: '福岡', topic: 'Pasado y deseos', rank: 9, boss: 'El nekomata del puerto de Hakata',
     items: [
-      vocabLesson('f9a', 'Los días de la semana'), gram('g:mashita'), kanjiLesson('fk1', 'Kanji: luna, fuego, agua…', '月火水木金土'), gram('g:made'),
-      vocabLesson('f9b', 'Ayer, esta semana, el año que viene'), gram('g:katta'), conv('weekend'), kanjiLesson('fk2', 'Kanji: semana, cada, año', '曜毎週年'),
-      vocabLesson('f9c', 'Noche de yatai'), gram('g:tai'), cult('yatai'), conv('yatai')] },
+      ...vocabLesson('f9a', 'Los días de la semana'), gram('g:mashita'), ...kanjiLesson('fk1', 'Kanji: luna, fuego, agua…', '月火水木金土'), gram('g:made'),
+      ...vocabLesson('f9b', 'Ayer, esta semana, el año que viene'), gram('g:katta'), conv('weekend'), ...kanjiLesson('fk2', 'Kanji: semana, cada, año', '曜毎週年'),
+      ...vocabLesson('f9c', 'Noche de yatai'), gram('g:tai'), cult('yatai'), conv('yatai')] },
   { id: 'fuji', city: 'Monte Fuji', jp: '富士山', topic: 'Repaso y simulacro N5', rank: 10, boss: 'El Rey Oni del Fuji', final: true,
     items: [
-      vocabLesson('z10a', 'Naturaleza'), gram('g:count'), vocabLesson('z10b', 'Contar cosas y personas'), kanjiLesson('zk1', 'Kanji: montaña, río, país…', '山川国校社'),
-      gram('g:ga'), conv('cabana'), vocabLesson('z10c', 'Palabras de examen'), gram('g:kara'), gram('g:dou'), cult('shogatsu'), conv('final')] }
+      ...vocabLesson('z10a', 'Naturaleza'), gram('g:count'), ...vocabLesson('z10b', 'Contar cosas y personas'), ...kanjiLesson('zk1', 'Kanji: montaña, río, país…', '山川国校社'),
+      gram('g:ga'), conv('cabana'), ...vocabLesson('z10c', 'Palabras de examen'), gram('g:kara'), gram('g:dou'), cult('shogatsu'), conv('final')] }
 ];
 
 // Rangos: índice = etapas superadas
@@ -746,14 +917,7 @@ const RANKS = [
 ];
 
 // ===== Índice de tarjetas =====
-const CARDS = {};
-for (const row of KANA_ROWS) for (const [r, h] of row.k) {
-  CARDS['h:' + r] = { id: 'h:' + r, t: 'kana', s: 'h', ch: h, ro: r, tip: KANA_TIPS['h:' + r] || null };
-  CARDS['k:' + r] = { id: 'k:' + r, t: 'kana', s: 'k', ch: toKata(h), ro: r, tip: KANA_TIPS['k:' + r] || null };
-}
-for (const k in VOCAB) for (const v of VOCAB[k]) CARDS[v.id] = Object.assign({ t: 'vocab' }, v);
-for (const x of KJ) CARDS[x.id] = Object.assign({ t: 'kanji' }, x);
 
-const JP = { KANA_ROWS, VOCAB, KJ, KJ_BY, GRAMMAR, CONVS, CULTURE, STAGES, RANKS, CARDS, toKata };
+const JP = { KANA_ROWS, LOGIC, VOCAB, KJ, KJ_BY, GRAMMAR, CONVS, CULTURE, STAGES, RANKS, CARDS, toKata };
 if (typeof module !== 'undefined' && module.exports) module.exports = JP; else root.JP = JP;
 })(typeof self !== 'undefined' ? self : this);
