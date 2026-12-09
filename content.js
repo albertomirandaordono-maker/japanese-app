@@ -1,5 +1,5 @@
 // Dojo · contenido: kana, vocabulario, kanji, gramática, conversaciones y cultura.
-// Las etapas 1–4 están completas; las 5–10 tienen sus kanji y llegarán en próximas versiones.
+// Diez etapas, de Tokio al monte Fuji: del hiragana al N5.
 (function (root) {
 'use strict';
 
@@ -114,6 +114,106 @@ const VOCAB = {
     V('han','半','はん','han','y media'), V('gozen','午前','ごぜん','gozen','de la mañana (a. m.)'), V('gogo','午後','ごご','gogo','de la tarde (p. m.)'),
     V('nanji','何時','なんじ','nanji','¿qué hora?'), V('kyou','今日','きょう','kyō','hoy'), V('ashita','明日','あした','ashita','mañana'),
     V('yoji','四時','よじ','yoji','las cuatro (¡ojo: yo-ji!)'), V('kuji','九時','くじ','kuji','las nueve (¡ojo: ku-ji!)')
+  ],
+  // Kioto · verbos
+  k5a: [
+    V('iku','行きます','いきます','ikimasu','ir'), V('kuru','来ます','きます','kimasu','venir'), V('kaeru','帰ります','かえります','kaerimasu','volver (a casa)'),
+    V('okiru','起きます','おきます','okimasu','levantarse'), V('neru','寝ます','ねます','nemasu','acostarse / dormir'), V('yasumu','休みます','やすみます','yasumimasu','descansar / faltar'),
+    V('hataraku','働きます','はたらきます','hatarakimasu','trabajar'), V('benkyou','勉強します','べんきょうします','benkyō shimasu','estudiar')
+  ],
+  k5b: [
+    V('taberu','食べます','たべます','tabemasu','comer'), V('nomu','飲みます','のみます','nomimasu','beber'), V('miru','見ます','みます','mimasu','ver / mirar'),
+    V('kiku','聞きます','ききます','kikimasu','escuchar / preguntar'), V('yomu','読みます','よみます','yomimasu','leer'), V('kaku','書きます','かきます','kakimasu','escribir'),
+    V('hanasu','話します','はなします','hanashimasu','hablar'), V('kau','買います','かいます','kaimasu','comprar'), V('toru','撮ります','とります','torimasu','hacer (una foto)')
+  ],
+  k5c: [
+    V('otera','お寺','おてら','otera','templo budista'), V('jinja','神社','じんじゃ','jinja','santuario sintoísta'), V('shashin','写真','しゃしん','shashin','foto'),
+    V('kimono','着物','きもの','kimono','kimono'), V('kippu','切符','きっぷ','kippu','billete (de tren)'), V('asagohan','朝ご飯','あさごはん','asagohan','desayuno'),
+    V('bangohan','晩ご飯','ばんごはん','bangohan','cena'), V('maiasa','毎朝','まいあさ','maiasa','cada mañana'), V('yoku','よく','','yoku','a menudo'),
+    V('tokidoki','ときどき','','tokidoki','a veces'), V('amari','あまり〜ません','','amari … masen','no mucho')
+  ],
+  // Nara · lugares y direcciones
+  n6a: [
+    V('ginkou','銀行','ぎんこう','ginkō','banco'), V('byouin','病院','びょういん','byōin','hospital'), V('kouen','公園','こうえん','kōen','parque'),
+    V('toshokan','図書館','としょかん','toshokan','biblioteca'), V('gakkou','学校','がっこう','gakkō','escuela'), V('kaisha','会社','かいしゃ','kaisha','empresa'),
+    V('suupaa','スーパー','','sūpā','supermercado'), V('yuubinkyoku','郵便局','ゆうびんきょく','yūbinkyoku','oficina de correos'), V('uchi','うち','','uchi','casa (mi casa)')
+  ],
+  n6b: [
+    V('ue','上','うえ','ue','arriba / encima'), V('shita','下','した','shita','abajo / debajo'), V('naka','中','なか','naka','dentro'), V('soto','外','そと','soto','fuera'),
+    V('mae','前','まえ','mae','delante'), V('ushiro','後ろ','うしろ','ushiro','detrás'), V('migi','右','みぎ','migi','derecha'), V('hidari','左','ひだり','hidari','izquierda'),
+    V('tonari','となり','','tonari','al lado'), V('chikaku','ちかく','','chikaku','cerca'), V('massugu','まっすぐ','','massugu','todo recto')
+  ],
+  n6c: [
+    V('shika','鹿','しか','shika','ciervo'), V('senbei','せんべい','','senbei','galleta de arroz'), V('daibutsu','大仏','だいぶつ','daibutsu','gran Buda'),
+    V('higashi','東','ひがし','higashi','este'), V('nishi','西','にし','nishi','oeste'), V('minami','南','みなみ','minami','sur'), V('kita','北','きた','kita','norte'),
+    V('chizu','地図','ちず','chizu','mapa')
+  ],
+  // Osaka · adjetivos y comida
+  o7a: [
+    V('ookii','大きい','おおきい','ōkii','grande'), V('chiisai','小さい','ちいさい','chiisai','pequeño'), V('atarashii','新しい','あたらしい','atarashii','nuevo'),
+    V('furui','古い','ふるい','furui','viejo (cosa)'), V('oishii','おいしい','','oishii','rico / delicioso'), V('atsui','あつい','','atsui','caliente / caluroso'),
+    V('samui','さむい','','samui','frío (tiempo)'), V('ii','いい','','ii','bueno'), V('warui','わるい','','warui','malo'), V('tanoshii','楽しい','たのしい','tanoshii','divertido'),
+    V('nagai','長い','ながい','nagai','largo')
+  ],
+  o7b: [
+    V('kirei','きれい','','kirei','bonito / limpio'), V('shizuka','静か','しずか','shizuka','tranquilo'), V('nigiyaka','にぎやか','','nigiyaka','animado (lugar)'),
+    V('yuumei','有名','ゆうめい','yūmei','famoso'), V('suki','好き','すき','suki','que gusta'), V('daisuki','大好き','だいすき','daisuki','que encanta'),
+    V('kirai','きらい','','kirai','que no gusta'), V('genki','元気','げんき','genki','animado / con salud'), V('benri','便利','べんり','benri','práctico')
+  ],
+  o7c: [
+    V('takoyaki','たこ焼き','たこやき','takoyaki','bolitas de pulpo'), V('okonomiyaki','お好み焼き','おこのみやき','okonomiyaki','tortita japonesa a la plancha'),
+    V('raamen','ラーメン','','rāmen','ramen'), V('niku','肉','にく','niku','carne'), V('yasai','野菜','やさい','yasai','verdura'), V('tamago','卵','たまご','tamago','huevo'),
+    V('ooi','多い','おおい','ōi','muchos'), V('sukunai','少ない','すくない','sukunai','pocos'), V('sukoshi','少し','すこし','sukoshi','un poco')
+  ],
+  // Hiroshima · familia, tiempo, transporte y peticiones
+  h8a: [
+    V('chichi','父','ちち','chichi','mi padre'), V('haha','母','はは','haha','mi madre'), V('otousan','お父さん','おとうさん','otōsan','padre (de otro)'),
+    V('okaasan','お母さん','おかあさん','okāsan','madre (de otro)'), V('kyoudai','兄弟','きょうだい','kyōdai','hermanos'), V('tenki','天気','てんき','tenki','el tiempo (clima)'),
+    V('ame','雨','あめ','ame','lluvia'), V('hare','晴れ','はれ','hare','soleado'), V('kumori','くもり','','kumori','nublado'), V('yuki','雪','ゆき','yuki','nieve')
+  ],
+  h8b: [
+    V('densha','電車','でんしゃ','densha','tren'), V('shinkansen','新幹線','しんかんせん','shinkansen','tren bala'), V('chikatetsu','地下鉄','ちかてつ','chikatetsu','metro'),
+    V('jitensha','自転車','じてんしゃ','jitensha','bicicleta'), V('fune','船','ふね','fune','barco'), V('hikouki','飛行機','ひこうき','hikōki','avión'),
+    V('bansen','〜番線','〜ばんせん','~bansen','andén número…'), V('noru','乗ります','のります','norimasu','subir (a un transporte)'), V('oriru','降ります','おります','orimasu','bajar (de un transporte)')
+  ],
+  h8c: [
+    V('matte','待ってください','まってください','matte kudasai','espere, por favor'), V('misete','見せてください','みせてください','misete kudasai','enséñemelo, por favor'),
+    V('mouichido','もう一度','もういちど','mō ichido','otra vez'), V('yukkuri','ゆっくり','','yukkuri','despacio'), V('oshiete','教えてください','おしえてください','oshiete kudasai','dígame, por favor'),
+    V('totte','撮ってください','とってください','totte kudasai','hágame (una foto), por favor'), V('daijoubu','だいじょうぶ','','daijōbu','bien / no pasa nada'),
+    V('wakarimasen','わかりません','','wakarimasen','no entiendo')
+  ],
+  // Fukuoka · días, semanas y la noche en el yatai
+  f9a: [
+    V('getsuyoubi','月曜日','げつようび','getsuyōbi','lunes'), V('kayoubi','火曜日','かようび','kayōbi','martes'), V('suiyoubi','水曜日','すいようび','suiyōbi','miércoles'),
+    V('mokuyoubi','木曜日','もくようび','mokuyōbi','jueves'), V('kinyoubi','金曜日','きんようび','kin’yōbi','viernes'), V('doyoubi','土曜日','どようび','doyōbi','sábado'),
+    V('nichiyoubi','日曜日','にちようび','nichiyōbi','domingo'), V('nanyoubi','何曜日','なんようび','nan’yōbi','¿qué día de la semana?')
+  ],
+  f9b: [
+    V('kinou','昨日','きのう','kinō','ayer'), V('mainichi','毎日','まいにち','mainichi','cada día'), V('konshuu','今週','こんしゅう','konshū','esta semana'),
+    V('raishuu','来週','らいしゅう','raishū','la semana que viene'), V('senshuu','先週','せんしゅう','senshū','la semana pasada'), V('shuumatsu','週末','しゅうまつ','shūmatsu','fin de semana'),
+    V('kotoshi','今年','ことし','kotoshi','este año'), V('kyonen','去年','きょねん','kyonen','el año pasado'), V('rainen','来年','らいねん','rainen','el año que viene')
+  ],
+  f9c: [
+    V('yatai','屋台','やたい','yatai','puesto de comida callejero'), V('tonkotsu','とんこつ','','tonkotsu','caldo de hueso de cerdo'), V('kaedama','替え玉','かえだま','kaedama','ración extra de fideos'),
+    V('issho','いっしょに','','issho ni','juntos'), V('yoru','夜','よる','yoru','noche'), V('tanoshikatta','楽しかった','たのしかった','tanoshikatta','fue divertido'),
+    V('kara','〜から','','~kara','desde…'), V('made','〜まで','','~made','hasta…')
+  ],
+  // Monte Fuji · naturaleza, contadores y examen
+  z10a: [
+    V('fujisan','富士山','ふじさん','Fuji-san','monte Fuji'), V('kawa','川','かわ','kawa','río'), V('umi','海','うみ','umi','mar'), V('sora','空','そら','sora','cielo'),
+    V('ki','木','き','ki','árbol'), V('mizuumi','湖','みずうみ','mizuumi','lago'), V('kumo','雲','くも','kumo','nube'), V('hinode','日の出','ひので','hinode','amanecer'),
+    V('choujou','頂上','ちょうじょう','chōjō','cima'), V('noboru','登ります','のぼります','noborimasu','subir (una montaña)')
+  ],
+  z10b: [
+    V('hitotsu','ひとつ','','hitotsu','uno (cosa)'), V('futatsu','ふたつ','','futatsu','dos (cosas)'), V('mittsu','みっつ','','mittsu','tres (cosas)'),
+    V('hitori','一人','ひとり','hitori','una persona / solo'), V('futari','二人','ふたり','futari','dos personas'), V('sannin','三人','さんにん','sannin','tres personas'),
+    V('nannin','何人','なんにん','nannin','¿cuántas personas?'), V('ikutsu','いくつ','','ikutsu','¿cuántos? (cosas)'), V('mai','〜枚','〜まい','~mai','contador de cosas planas'),
+    V('hon2','〜本','〜ほん','~hon','contador de cosas alargadas')
+  ],
+  z10c: [
+    V('kuni','国','くに','kuni','país'), V('gaikoku','外国','がいこく','gaikoku','extranjero'), V('jikan','時間','じかん','jikan','tiempo / horas'),
+    V('kotoba','言葉','ことば','kotoba','palabra'), V('shitsumon','質問','しつもん','shitsumon','pregunta'), V('shiken','試験','しけん','shiken','examen'),
+    V('ganbaru','頑張ります','がんばります','ganbarimasu','esforzarse / darlo todo'), V('wakaru','わかります','','wakarimasu','entender')
   ]
 };
 
@@ -256,7 +356,85 @@ const GRAMMAR = {
     q: [['みず＿ ください。',['を','は','の'],'Lo que pides va con を.']] },
   'g:ji': { t: 'La hora: 〜じ〜ふん', p: 'Hora + じ, minutos + ふん/ぷん. Y media: はん. Ojo: 4 en punto = よじ, 7 = しちじ, 9 = くじ.',
     ex: [['いま なんじですか。','ima nanji desu ka','¿Qué hora es?'], ['さんじはんです。','sanji han desu','Son las tres y media.']],
-    q: [['Las 4:00',['よじ','しじ','よんじ'],'Las cuatro es よじ.'], ['Las 9:30',['くじはん','きゅうじはん','くじはんぶん'],'Nueve en punto = くじ; y media = はん.']] }
+    q: [['Las 4:00',['よじ','しじ','よんじ'],'Las cuatro es よじ.'], ['Las 9:30',['くじはん','きゅうじはん','くじはんぶん'],'Nueve en punto = くじ; y media = はん.']] },
+  // Kioto
+  'g:masu': { t: 'Verbos en ます: sí y no', p: 'Los verbos educados acaban en ます (afirmativo) y ません (negativo). No hay futuro aparte: たべます vale para «como» y para «comeré».',
+    ex: [['すしを たべます。','sushi o tabemasu','Como sushi.'], ['おさけを のみません。','osake o nomimasen','No bebo alcohol.']],
+    q: [['あした きょうとに いき＿。 (iré)',['ます','ません','です'],'Afirmativo: 〜ます. Sirve también para el futuro.'], ['わたしは コーヒーを のみ＿。 (no bebo)',['ません','ます','じゃありません'],'Negativo de verbo: 〜ません. じゃありません es para sustantivos.']] },
+  'g:wo': { t: 'を: lo que recibe la acción', p: 'を marca lo que comes, ves, compras o lees. Se escribe を y se lee «o».',
+    ex: [['ほんを よみます。','hon o yomimasu','Leo un libro.'], ['しゃしんを とります。','shashin o torimasu','Hago una foto.']],
+    q: [['テレビ＿ みます。',['を','は','の'],'Lo que ves va con を.'], ['にほんご＿ はなします。',['を','か','の'],'Lo que hablas, el idioma, va con を.']] },
+  'g:freq': { t: 'まいにち, よく, ときどき, あまり', p: 'La frecuencia va antes del verbo: まいにち (cada día), よく (a menudo), ときどき (a veces). あまり (no mucho) y ぜんぜん (nada) piden el verbo en negativo.',
+    ex: [['よく おてらを みます。','yoku otera o mimasu','Veo templos a menudo.'], ['あまり テレビを みません。','amari terebi o mimasen','No veo mucho la tele.']],
+    q: [['あまり おさけを のみ＿。',['ません','ます','です'],'あまり siempre va con negativo.'], ['＿ コーヒーを のみます。 (cada día)',['まいにち','あまり','ぜんぜん'],'Cada día = まいにち.']] },
+  'g:mashou': { t: '〜ませんか y 〜ましょう: invitar', p: 'Cambia ます por ませんか para invitar con cortesía («¿por qué no…?») y por ましょう para «¡vamos a…!».',
+    ex: [['いっしょに いきませんか。','issho ni ikimasen ka','¿Vamos juntos?'], ['はい、いきましょう！','hai, ikimashō','¡Sí, vamos!']],
+    q: [['(invitas con cortesía) おちゃを のみ＿か。',['ません','ます','ましょう'],'Invitación educada: 〜ませんか.'], ['(aceptas con ganas) はい、たべ＿！',['ましょう','ません','ませんか'],'«¡Comamos!» → 〜ましょう.']] },
+  // Nara
+  'g:ni': { t: 'に y へ: adónde y a qué hora', p: 'Con verbos de movimiento, に o へ marcan el destino: えきに いきます. に también marca la hora exacta: 七時に おきます. へ se lee «e».',
+    ex: [['ならに いきます。','Nara ni ikimasu','Voy a Nara.'], ['六時に おきます。','rokuji ni okimasu','Me levanto a las seis.']],
+    q: [['こうえん＿ いきます。',['に','を','の'],'Destino: に (o へ).'], ['八時＿ がっこうに いきます。',['に','で','を'],'Hora exacta: に.']] },
+  'g:de': { t: 'で: dónde y con qué', p: 'で marca el lugar donde haces algo (こうえんで あそびます) y el medio (バスで いきます: voy en autobús).',
+    ex: [['としょかんで ほんを よみます。','toshokan de hon o yomimasu','Leo en la biblioteca.'], ['でんしゃで いきます。','densha de ikimasu','Voy en tren.']],
+    q: [['こうえん＿ しかを みます。',['で','に','を'],'Lugar donde haces algo: で.'], ['バス＿ ならに いきます。',['で','を','は'],'Medio de transporte: で.']] },
+  'g:aru': { t: 'あります y います: hay', p: 'あります para cosas y plantas; います para personas y animales. Lugar + に + cosa + が + あります.',
+    ex: [['こうえんに しかが います。','kōen ni shika ga imasu','En el parque hay ciervos.'], ['えきの まえに ぎんこうが あります。','eki no mae ni ginkō ga arimasu','Delante de la estación hay un banco.']],
+    q: [['こうえんに しかが ＿。',['います','あります','です'],'Los animales usan います.'], ['つくえの うえに ほんが ＿。',['あります','います','です'],'Las cosas usan あります.']] },
+  'g:doko': { t: 'どこですか: ¿dónde está?', p: 'Cosa + は + どこですか = «¿dónde está…?». La respuesta: lugar + です, o una posición: ぎんこうの となりです (al lado del banco).',
+    ex: [['トイレは どこですか。','toire wa doko desu ka','¿Dónde está el baño?'], ['ぎんこうの となりです。','ginkō no tonari desu','Al lado del banco.']],
+    q: [['すみません、えきは ＿ですか。',['どこ','なん','だれ'],'Lugar: どこ.'], ['ゆうびんきょくは ぎんこう＿ みぎです。',['の','を','で'],'Posición: A の みぎ = a la derecha de A.']] },
+  // Osaka
+  'g:iadj': { t: 'Adjetivos い', p: 'Acaban en い y van antes del nombre o antes de です. Negativo: い → くないです. Ojo: いい → よくないです.',
+    ex: [['たこやきは おいしいです。','takoyaki wa oishii desu','Los takoyaki están ricos.'], ['きょうは さむくないです。','kyō wa samuku nai desu','Hoy no hace frío.']],
+    q: [['この ラーメンは たか＿。 (no es caro)',['くないです','じゃありません','いです'],'Negativo de adjetivo い: 〜くないです.'], ['この みせは ＿ないです。 (no es bueno)',['よく','いく','いい'],'いい es irregular: よくないです.']] },
+  'g:naadj': { t: 'Adjetivos な', p: 'Delante de un nombre llevan な: きれいな まち. Al final, solo です. El negativo, como los sustantivos: じゃありません.',
+    ex: [['おおさかは にぎやかな まちです。','Ōsaka wa nigiyaka na machi desu','Osaka es una ciudad animada.'], ['ここは しずかじゃありません。','koko wa shizuka ja arimasen','Aquí no hay tranquilidad.']],
+    q: [['きれい＿ おてら',['な','い','の'],'Adjetivo な delante de un nombre: な.'], ['この こうえんは しずか＿。 (no es tranquilo)',['じゃありません','くないです','ないです'],'Adjetivo な en negativo: じゃありません.']] },
+  'g:suki': { t: '好きです: me gusta', p: 'Lo que te gusta va con が: すしが すきです. «Me encanta»: だいすき. «No me gusta»: きらい, o más suave, あまり すきじゃありません.',
+    ex: [['たこやきが だいすきです。','takoyaki ga daisuki desu','Me encantan los takoyaki.'], ['やさいが あまり すきじゃありません。','yasai ga amari suki ja arimasen','No me gustan mucho las verduras.']],
+    q: [['ラーメン＿ すきです。',['が','を','で'],'Lo que te gusta va con が.'], ['にくが あまり ＿。',['すきじゃありません','すきです','だいすきです'],'あまり va con negativo.']] },
+  'g:adjn': { t: 'Adjetivo + nombre', p: 'El adjetivo va delante del nombre, nunca detrás: ちいさい いぬ (perro pequeño), ゆうめいな おてら (templo famoso).',
+    ex: [['あたらしい カメラです。','atarashii kamera desu','Es una cámara nueva.'], ['ゆうめいな みせです。','yūmei na mise desu','Es una tienda famosa.']],
+    q: [['Un perro pequeño',['ちいさい いぬ','いぬ ちいさい','ちいさいな いぬ'],'Adjetivo い delante del nombre, sin な.'], ['Un templo famoso',['ゆうめいな おてら','ゆうめい おてら','おてら ゆうめい'],'Adjetivo な + な + nombre.']] },
+  // Hiroshima
+  'g:te': { t: 'La forma て', p: 'La forma て une frases y sirve para pedir. Por grupos: たべます → たべて, みます → みて; かきます → かいて; のみます → のんで; まちます → まって; はなします → はなして. Y la rebelde: いきます → いって.',
+    ex: [['まって','matte','espera (forma て de まちます)'], ['のんで','nonde','bebe (forma て de のみます)']],
+    q: [['みます → ＿',['みて','みって','みんで'],'みます, たべます…: quita ます y pon て.'], ['のみます → ＿',['のんで','のみて','のって'],'〜みます → 〜んで.'], ['いきます → ＿',['いって','いきて','いいて'],'いきます es la excepción: いって.']] },
+  'g:kudasai2': { t: '〜てください: hágalo, por favor', p: 'Forma て + ください = petición educada. Con すみません delante suena aún más amable.',
+    ex: [['ゆっくり はなして ください。','yukkuri hanashite kudasai','Hable despacio, por favor.'], ['もう いちど いって ください。','mō ichido itte kudasai','Repítalo, por favor.']],
+    q: [['(quieres que espere) ちょっと ＿ ください。',['まって','まち','まつ'],'Forma て: まって ください.'], ['しゃしんを ＿ ください。',['とって','とりて','とんで'],'とります → とって.']] },
+  'g:teiru': { t: '〜ています: estar haciendo', p: 'Forma て + います = acción en curso: あめが ふって います (está lloviendo). También estados: けっこんして います (estoy casado).',
+    ex: [['いま なにを して いますか。','ima nani o shite imasu ka','¿Qué estás haciendo?'], ['ともだちを まって います。','tomodachi o matte imasu','Estoy esperando a un amigo.']],
+    q: [['いま ごはんを たべて ＿。',['います','あります','です'],'Acción en curso: 〜て います.'], ['(estoy esperando) ともだちを ＿ います。',['まって','まち','まつ'],'Forma て + います.']] },
+  'g:temo': { t: '〜てもいいですか: ¿puedo…?', p: 'Forma て + も いいですか = «¿puedo…?». Respuestas: はい、どうぞ (adelante) o すみません、ちょっと… (lo siento, mejor no).',
+    ex: [['しゃしんを とっても いいですか。','shashin o tottemo ii desu ka','¿Puedo hacer una foto?'], ['はい、どうぞ。','hai, dōzo','Sí, adelante.']],
+    q: [['ここに すわって＿ いいですか。',['も','を','は'],'Pedir permiso: 〜ても いいですか.'], ['A: たばこを すっても いいですか。 B: すみません、＿。',['ちょっと…','どうぞ','いいですね'],'Para negar con tacto: ちょっと….']] },
+  // Fukuoka
+  'g:mashita': { t: 'Pasado: 〜ました', p: 'Pasado afirmativo: ます → ました. Pasado negativo: ません → ませんでした.',
+    ex: [['きのう ラーメンを たべました。','kinō rāmen o tabemashita','Ayer comí ramen.'], ['せんしゅう はたらきませんでした。','senshū hatarakimasen deshita','La semana pasada no trabajé.']],
+    q: [['きのう えいがを み＿。 (vi)',['ました','ます','ません'],'Pasado: 〜ました.'], ['どようびは うちに いました。どこにも いき＿。 (no fui)',['ませんでした','ません','ました'],'Pasado negativo: 〜ませんでした.']] },
+  'g:katta': { t: 'Pasado de adjetivos: 〜かった, 〜でした', p: 'Adjetivo い: い → かったです (たのしかったです). Ojo: いい → よかったです. Sustantivos y adjetivos な: です → でした (きれいでした).',
+    ex: [['りょこうは たのしかったです。','ryokō wa tanoshikatta desu','El viaje fue divertido.'], ['まつりは にぎやかでした。','matsuri wa nigiyaka deshita','El festival estuvo animado.']],
+    q: [['ラーメンは おいし＿。 (estaba rico)',['かったです','いでした','かったでした'],'い → かったです.'], ['おまつりは にぎやか＿。 (estuvo animado)',['でした','かったです','です'],'Adjetivo な: でした.'], ['えいがは ＿です。 (estuvo bien)',['よかった','いかった','いいでした'],'いい es irregular: よかったです.']] },
+  'g:tai': { t: '〜たいです: quiero…', p: 'Quita ます y pon たいです: たべます → たべたいです (quiero comer). Lo que quieres puede ir con が o を.',
+    ex: [['とんこつラーメンが たべたいです。','tonkotsu rāmen ga tabetai desu','Quiero comer ramen tonkotsu.'], ['また にほんに いきたいです。','mata Nihon ni ikitai desu','Quiero volver a Japón.']],
+    q: [['やたいに いき＿です。 (quiero ir)',['たい','ます','たく'],'Deseo: raíz + たいです.'], ['なにを のみ＿ですか。 (¿qué quieres beber?)',['たい','ました','ません'],'のみたいですか.']] },
+  'g:made': { t: 'から y まで: de… a…', p: 'から = desde y まで = hasta. Valen para horas, días y lugares: 九時から 五時まで.',
+    ex: [['やたいは 六時からです。','yatai wa rokuji kara desu','Los yatai abren desde las seis.'], ['げつようびから きんようびまで はたらきます。','getsuyōbi kara kin’yōbi made hatarakimasu','Trabajo de lunes a viernes.']],
+    q: [['九時＿ 五時まで はたらきます。',['から','まで','に'],'Desde: から.'], ['とうきょうから ふくおか＿ ひこうきで いきます。',['まで','から','を'],'Hasta: まで.']] },
+  // Monte Fuji
+  'g:count': { t: 'Contar cosas y personas', p: 'Cosas: ひとつ, ふたつ, みっつ, よっつ, いつつ… Personas: ひとり, ふたり, さんにん, よにん. Para preguntar: いくつ (cosas) y なんにん (personas).',
+    ex: [['おにぎりを みっつ ください。','onigiri o mittsu kudasai','Tres onigiri, por favor.'], ['なんにんですか。ふたりです。','nannin desu ka. futari desu','¿Cuántos son? Dos.']],
+    q: [['(en el restaurante, sois dos) ＿です。',['ふたり','ふたつ','ににん'],'Dos personas: ふたり.'], ['おにぎりを ＿ ください。 (tres)',['みっつ','さんにん','さんまい'],'Cosas en general: みっつ.']] },
+  'g:ga': { t: 'は y が', p: 'は presenta el tema (de qué hablas). が señala quién o qué: tras だれ y なに, y con あります, います, すき y わかります.',
+    ex: [['だれが きましたか。たなかさんが きました。','dare ga kimashita ka. Tanaka-san ga kimashita','¿Quién vino? Vino Tanaka.'], ['にほんごが わかります。','nihongo ga wakarimasu','Entiendo japonés.']],
+    q: [['だれ＿ いますか。',['が','は','を'],'Tras だれ va が, nunca は.'], ['わたしは えいご＿ わかります。',['が','を','で'],'わかります pide が.']] },
+  'g:kara': { t: 'から: porque', p: 'Razón + から, y después el resultado: さむいですから、うちに います (como hace frío, me quedo en casa).',
+    ex: [['あしたは しけんですから、べんきょうします。','ashita wa shiken desu kara, benkyō shimasu','Como mañana hay examen, estudio.'], ['どうしてですか。つかれましたから。','dōshite desu ka. tsukaremashita kara','¿Por qué? Porque estoy cansado.']],
+    q: [['あめです＿、かさを もって いきます。',['から','まで','が'],'Razón: から.'], ['どうして のぼりますか。― ふじさんが すきです＿。',['から','まで','か'],'Para responder «¿por qué?»: 〜から.']] },
+  'g:dou': { t: 'どうですか y どうでしたか', p: 'どうですか = ¿qué tal? (ahora). どうでしたか = ¿qué tal fue? Para ofrecer algo con mucha cortesía: おちゃは いかがですか.',
+    ex: [['にほんは どうでしたか。','Nihon wa dō deshita ka','¿Qué tal Japón?'], ['すばらしかったです！','subarashikatta desu','¡Fue maravilloso!']],
+    q: [['(el viaje ya pasó) りょこうは ＿でしたか。',['どう','なに','どこ'],'¿Qué tal fue? → どうでしたか.'], ['A: ふじさんは どうでしたか。 B: ＿。',['たのしかったです','たのしいでした','たのしくです'],'Adjetivo い en pasado: 〜かったです.']] }
 };
 
 // ===== Conversaciones en situación =====
@@ -320,7 +498,116 @@ const CONVS = {
     ME(['でんしゃは なんじですか。','densha wa nanji desu ka','¿A qué hora es el tren?',1], ['でんしゃは だれですか。','densha wa dare desu ka','¿Quién es el tren?',0,'だれ = quién.']),
     { w: 'b', jp: '十時十分です。', ro: 'jūji juppun desu', es: 'A las diez y diez.' },
     ME(['ありがとうございます。','arigatō gozaimasu','Muchas gracias.',1], ['十時ですか。おやすみなさい。','jūji desu ka. oyasumi nasai','¿A las diez? Buenas noches.',0,'Aún es por la mañana.'])
-  ], 'Los trenes japoneses salen a su hora exacta: un retraso de un minuto se anuncia con disculpas.')
+  ], 'Los trenes japoneses salen a su hora exacta: un retraso de un minuto se anuncia con disculpas.'),
+  // Kioto
+  planes: C('planes', 'Planes para el día en Kioto', 'Cuenta qué harás hoy y acepta una invitación.', [
+    { w: 'b', jp: 'きょうは なにを しますか。', ro: 'kyō wa nani o shimasu ka', es: '¿Qué vas a hacer hoy?' },
+    ME(['きんかくじを みます。','Kinkakuji o mimasu','Voy a ver el Kinkaku-ji.',1], ['きんかくじを たべます。','Kinkakuji o tabemasu','Me voy a comer el Kinkaku-ji.',0,'たべます es comer; para visitar, みます.'], ['きんかくじは みません。','Kinkakuji wa mimasen','No voy a ver el Kinkaku-ji.',0,'Eso es lo que NO harás.']),
+    { w: 'b', jp: 'いいですね。ひるごはんは？', ro: 'ii desu ne. hirugohan wa?', es: '¡Qué bien! ¿Y para comer?' },
+    ME(['ゆどうふを たべます。','yudōfu o tabemasu','Comeré tofu hervido.',1], ['ゆどうふを のみます。','yudōfu o nomimasu','Beberé tofu hervido.',0,'のみます es beber; el tofu se come: たべます.']),
+    { w: 'b', jp: 'ごごは いっしょに おちゃを のみませんか。', ro: 'gogo wa issho ni ocha o nomimasen ka', es: '¿Por qué no tomamos un té juntos por la tarde?' },
+    ME(['はい、のみましょう！','hai, nomimashō','¡Sí, vamos a tomarlo!',1], ['いいえ、おちゃです。','iie, ocha desu','No, es té.',0,'Te invitan: acepta con 〜ましょう.'])
+  ], 'Kioto fue la capital de Japón durante más de mil años y tiene unos 1600 templos. El 金閣寺 (Pabellón Dorado) está cubierto de pan de oro.'),
+  kimono: C('kimono', 'Alquilar un kimono', 'Alquila un kimono y entiende a qué hora devolverlo.', [
+    { w: 'a', jp: 'いらっしゃいませ。きものですか。', ro: 'irasshaimase. kimono desu ka', es: 'Bienvenido. ¿Viene por un kimono?' },
+    ME(['はい。きものを かります。','hai. kimono o karimasu','Sí. Quiero alquilar un kimono.',1], ['はい。きものを よみます。','hai. kimono o yomimasu','Sí. Voy a leer un kimono.',0,'よみます es leer.']),
+    { w: 'a', jp: 'どれが いいですか。', ro: 'dore ga ii desu ka', es: '¿Cuál le gusta?' },
+    ME(['これを おねがいします。','kore o onegaishimasu','Este, por favor.',1], ['これは だれですか。','kore wa dare desu ka','¿Quién es este?',0,'だれ = quién.']),
+    { w: 'a', jp: 'ごご 五時に かえして ください。', ro: 'gogo goji ni kaeshite kudasai', es: 'Devuélvalo a las cinco de la tarde, por favor.' },
+    ME(['はい、五時ですね。わかりました。','hai, goji desu ne. wakarimashita','Sí, a las cinco. Entendido.',1], ['はい、五時に ねます。','hai, goji ni nemasu','Sí, me acuesto a las cinco.',0,'ねます es acostarse.'])
+  ], 'Alquilar un kimono para pasear por Kioto es muy común, también entre extranjeros. Además, en muchos templos la entrada es más barata si vas con kimono.'),
+  // Nara
+  camino: C('camino', 'Perdido en Nara', 'Pregunta cómo llegar al Gran Buda.', [
+    ME(['すみません、だいぶつは どこですか。','sumimasen, daibutsu wa doko desu ka','Perdone, ¿dónde está el Gran Buda?',1], ['すみません、だいぶつは いくらですか。','sumimasen, daibutsu wa ikura desu ka','Perdone, ¿cuánto cuesta el Gran Buda?',0,'Para lugares: どこ.']),
+    { w: 'b', jp: 'とうだいじに あります。この みちを まっすぐ いって ください。', ro: 'Tōdaiji ni arimasu. kono michi o massugu itte kudasai', es: 'Está en el Tōdai-ji. Siga recto por esta calle.' },
+    ME(['まっすぐですね。','massugu desu ne','Todo recto, ¿verdad?',1], ['みぎですね。','migi desu ne','A la derecha, ¿verdad?',0,'Te ha dicho まっすぐ: todo recto.']),
+    { w: 'b', jp: 'こうえんの なかです。しかが たくさん いますよ。', ro: 'kōen no naka desu. shika ga takusan imasu yo', es: 'Está dentro del parque. ¡Hay muchos ciervos!' },
+    ME(['ありがとうございます！','arigatō gozaimasu','¡Muchas gracias!',1], ['しかは どこですか。','shika wa doko desu ka','¿Dónde están los ciervos?',0,'Ya te lo ha dicho: en el parque.'])
+  ], 'El 大仏 del Tōdai-ji mide unos 15 m y está dentro de uno de los mayores edificios de madera del mundo.'),
+  shika: C('shika', 'Galletas para los ciervos', 'Compra senbei y no te dejes sorprender.', [
+    { w: 'a', jp: 'しかせんべい、二百えんです。', ro: 'shika senbei, nihyaku en desu', es: 'Galletas para ciervos, 200 yenes.' },
+    ME(['ひとつ ください。','hitotsu kudasai','Uno, por favor.',1], ['しかを ください。','shika o kudasai','Deme un ciervo.',0,'Querías las galletas, no el ciervo.']),
+    { w: 'a', jp: 'しかは おじぎを しますよ。', ro: 'shika wa ojigi o shimasu yo', es: 'Los ciervos hacen reverencias, ¿sabe?' },
+    ME(['ほんとうですか！','hontō desu ka','¿De verdad?',1], ['しかは ほんですか。','shika wa hon desu ka','¿El ciervo es un libro?',0,'ほん es libro; ほんとう = de verdad.']),
+    { w: 'a', jp: 'あ、うしろに しかが いますよ！', ro: 'a, ushiro ni shika ga imasu yo', es: '¡Ay, tiene un ciervo detrás!' },
+    ME(['あ、うしろ！こんにちは！','a, ushiro! konnichiwa','¡Ah, detrás! ¡Hola!',1], ['あ、うえ！','a, ue!','¡Ah, arriba!',0,'うしろ = detrás; うえ = arriba.'])
+  ], 'Los ciervos de Nara se consideran mensajeros de los dioses. Si les haces una reverencia, muchos te la devuelven… esperando su galleta.'),
+  // Osaka
+  gustos: C('gustos', 'Lo que te gusta de Osaka', 'Habla de comida y de la ciudad con un nuevo amigo.', [
+    { w: 'b', jp: 'おおさかは どうですか。', ro: 'Ōsaka wa dō desu ka', es: '¿Qué tal Osaka?' },
+    ME(['にぎやかな まちですね。たのしいです！','nigiyaka na machi desu ne. tanoshii desu','Es una ciudad animada. ¡Es divertida!',1], ['にぎやかじゃありません。さむいです。','nigiyaka ja arimasen. samui desu','No es animada. Hace frío.',0,'¡Osaka es famosa justo por lo contrario!']),
+    { w: 'b', jp: 'たこやきが すきですか。', ro: 'takoyaki ga suki desu ka', es: '¿Te gustan los takoyaki?' },
+    ME(['はい、だいすきです！','hai, daisuki desu','¡Sí, me encantan!',1], ['はい、たこやきを すきます。','hai, takoyaki o sukimasu','Sí, «gusto» los takoyaki.',0,'すき no es un verbo: 〜が すきです.']),
+    { w: 'b', jp: 'なにが きらいですか。', ro: 'nani ga kirai desu ka', es: '¿Qué no te gusta?' },
+    ME(['なっとうが あまり すきじゃありません。','nattō ga amari suki ja arimasen','No me gusta mucho el natto.',1], ['なっとうが あまり すきです。','nattō ga amari suki desu','Me gusta «no mucho» el natto.',0,'あまり siempre va con negativo.']),
+    { w: 'b', jp: 'わたしも！', ro: 'watashi mo', es: '¡A mí tampoco!' }
+  ], 'Osaka es «la cocina de Japón». Su lema es 食い倒れ (kuidaore): comer hasta caer rendido.'),
+  okonomi: C('okonomi', 'En el restaurante de okonomiyaki', 'Pide comida y di qué te parece.', [
+    { w: 'a', jp: 'いらっしゃいませ！なんに しますか。', ro: 'irasshaimase! nan ni shimasu ka', es: '¡Bienvenido! ¿Qué va a tomar?' },
+    ME(['おこのみやきと ビールを ください。','okonomiyaki to bīru o kudasai','Un okonomiyaki y una cerveza, por favor.',1], ['おこのみやきは おおきいですか。いいえ。','okonomiyaki wa ōkii desu ka. iie','¿El okonomiyaki es grande? No.',0,'Pide con 〜を ください.']),
+    { w: 'a', jp: 'はい、どうぞ。あついですよ。', ro: 'hai, dōzo. atsui desu yo', es: 'Aquí tiene. ¡Cuidado, quema!' },
+    ME(['わあ、おいしい！','wā, oishii','¡Uau, qué rico!',1], ['わあ、さむい！','wā, samui','¡Uau, qué frío!',0,'Te dicen que quema: あつい.']),
+    { w: 'a', jp: 'どうですか。', ro: 'dō desu ka', es: '¿Qué tal?' },
+    ME(['とても おいしいです！','totemo oishii desu','¡Está riquísimo!',1], ['おいしくないです。','oishiku nai desu','No está rico.',0,'Es correcto… pero nada amable.'])
+  ], 'お好み焼き significa «a la plancha, como te guste». En Osaka muchas veces la cocinas tú mismo en la plancha de la mesa.'),
+  // Hiroshima
+  shinkansen: C('shinkansen', 'Rumbo a Hiroshima en shinkansen', 'Compra el billete y encuentra tu andén.', [
+    ME(['ひろしままで おとな いちまい ください。','Hiroshima made otona ichimai kudasai','Un billete de adulto hasta Hiroshima, por favor.',1], ['ひろしまは どこですか。','Hiroshima wa doko desu ka','¿Dónde está Hiroshima?',0,'Estás en la taquilla: pide el billete.']),
+    { w: 'a', jp: 'のぞみで いいですか。', ro: 'Nozomi de ii desu ka', es: '¿Le va bien el Nozomi?' },
+    ME(['すみません、もう いちど いって ください。','sumimasen, mō ichido itte kudasai','Perdone, ¿puede repetirlo?',1], ['のぞみを たべます。','Nozomi o tabemasu','Me como el Nozomi.',0,'Si no entiendes algo, pide que lo repitan.']),
+    { w: 'a', jp: 'のぞみは しんかんせんの なまえです。一万えんです。', ro: 'Nozomi wa shinkansen no namae desu. ichiman en desu', es: 'Nozomi es un tipo de shinkansen. Son 10 000 yenes.' },
+    ME(['はい。なんばんせんですか。','hai. nanbansen desu ka','Vale. ¿Qué andén es?',1], ['はい。いま なんじですか。','hai. ima nanji desu ka','Vale. ¿Qué hora es?',0,'Pregunta por el andén: なんばんせん.']),
+    { w: 'a', jp: '十四ばんせんです。', ro: 'jūyon bansen desu', es: 'El andén 14.' },
+    ME(['ありがとうございます！','arigatō gozaimasu','¡Muchas gracias!',1], ['十四時ですね。','jūyoji desu ne','A las 14 h, ¿verdad?',0,'ばんせん es andén, no hora.'])
+  ], 'El shinkansen va a hasta 300 km/h y su retraso medio es de menos de un minuto. En la última parada, el equipo de limpieza deja cada vagón listo en solo 7 minutos.'),
+  foto: C('foto', 'Una foto en Miyajima', 'Pide a alguien que te haga una foto con el torii.', [
+    ME(['すみません、しゃしんを とって ください。','sumimasen, shashin o totte kudasai','Perdone, ¿me hace una foto, por favor?',1], ['すみません、しゃしんを たべて ください。','sumimasen, shashin o tabete kudasai','Perdone, cómase la foto, por favor.',0,'Para fotos, とって (de とります).']),
+    { w: 'b', jp: 'いいですよ。どこで とりますか。', ro: 'ii desu yo. doko de torimasu ka', es: '¡Claro! ¿Dónde la hago?' },
+    ME(['とりいの まえで おねがいします。','torii no mae de onegaishimasu','Delante del torii, por favor.',1], ['とりいの なかで ねます。','torii no naka de nemasu','Dormiré dentro del torii.',0,'Indica dónde: とりいの まえで.']),
+    { w: 'b', jp: 'はい、チーズ！…もう いちまい とっても いいですか。', ro: 'hai, chīzu! … mō ichimai tottemo ii desu ka', es: '¡Patata! … ¿Hago otra?' },
+    ME(['はい、おねがいします！','hai, onegaishimasu','¡Sí, por favor!',1], ['いいえ、ともだちを まって います。','iie, tomodachi o matte imasu','No, estoy esperando a un amigo.',0,'Te ofrecen otra foto: acepta con おねがいします.']),
+    { w: 'b', jp: 'どうぞ。いい しゃしんですね！', ro: 'dōzo. ii shashin desu ne', es: 'Tome. ¡Qué buena foto!' }
+  ], 'El gran torii de Itsukushima, en Miyajima, parece flotar sobre el mar con la marea alta. Con la marea baja puedes llegar andando hasta él.'),
+  // Fukuoka
+  weekend: C('weekend', '¿Qué hiciste el fin de semana?', 'Cuenta tu fin de semana y queda para otro plan.', [
+    { w: 'b', jp: 'しゅうまつは なにを しましたか。', ro: 'shūmatsu wa nani o shimashita ka', es: '¿Qué hiciste el fin de semana?' },
+    ME(['どようびに やたいで ラーメンを たべました。','doyōbi ni yatai de rāmen o tabemashita','El sábado comí ramen en un yatai.',1], ['どようびに ラーメンを たべます。','doyōbi ni rāmen o tabemasu','El sábado como ramen.',0,'Te preguntan por el pasado: 〜ました.']),
+    { w: 'b', jp: 'どうでしたか。', ro: 'dō deshita ka', es: '¿Qué tal estuvo?' },
+    ME(['とても おいしかったです！','totemo oishikatta desu','¡Estaba buenísimo!',1], ['とても おいしいでした。','totemo oishii deshita','«Estaba buenísimo» (mal dicho).',0,'Adjetivo い en pasado: おいしかったです.']),
+    { w: 'b', jp: 'いいですね。らいしゅう いっしょに いきませんか。', ro: 'ii desu ne. raishū issho ni ikimasen ka', es: '¡Qué bien! ¿Vamos juntos la semana que viene?' },
+    ME(['はい、いきたいです！なんようびが いいですか。','hai, ikitai desu! nan’yōbi ga ii desu ka','¡Sí, me apetece! ¿Qué día te va bien?',1], ['はい、きのう いきました。','hai, kinō ikimashita','Sí, fui ayer.',0,'Te proponen un plan para el futuro.']),
+    { w: 'b', jp: 'きんようびの よるは どうですか。', ro: 'kin’yōbi no yoru wa dō desu ka', es: '¿Qué tal el viernes por la noche?' },
+    ME(['いいですね。そう しましょう！','ii desu ne. sō shimashō','¡Genial! ¡Quedamos así!',1], ['きんようびは げつようびです。','kin’yōbi wa getsuyōbi desu','El viernes es lunes.',0,'きんようび = viernes; げつようび = lunes.'])
+  ], 'En japonés los días de la semana llevan nombres de elementos: luna, fuego, agua, árbol, metal (oro), tierra y sol.'),
+  yatai: C('yatai', 'Cena en un yatai de Hakata', 'Pide ramen, repite fideos y despídete.', [
+    { w: 'a', jp: 'いらっしゃい！どうぞ、すわって ください。', ro: 'irasshai! dōzo, suwatte kudasai', es: '¡Bienvenido! Siéntese, por favor.' },
+    ME(['とんこつラーメンを ひとつ ください。','tonkotsu rāmen o hitotsu kudasai','Un ramen tonkotsu, por favor.',1], ['とんこつラーメンは どこですか。','tonkotsu rāmen wa doko desu ka','¿Dónde está el ramen tonkotsu?',0,'Pide con 〜を ください.']),
+    { w: 'a', jp: 'めんは？かため、ふつう、やわらかめ。', ro: 'men wa? katame, futsū, yawarakame', es: '¿Cómo quiere los fideos? Duros, normales o blandos.' },
+    ME(['かためで おねがいします。','katame de onegaishimasu','Duros, por favor.',1], ['めんは きらいです。','men wa kirai desu','Odio los fideos.',0,'¡Has pedido ramen!']),
+    { w: 'a', jp: 'かえだま、どうですか。', ro: 'kaedama, dō desu ka', es: '¿Le pongo más fideos?' },
+    ME(['はい、おねがいします！','hai, onegaishimasu','¡Sí, por favor!',1], ['はい、ごちそうさまでした。','hai, gochisōsama deshita','Sí, gracias por la comida.',0,'Eso se dice al terminar.']),
+    { w: 'a', jp: 'ありがとうございました！', ro: 'arigatō gozaimashita', es: '¡Muchas gracias!' },
+    ME(['ごちそうさまでした。たのしかったです！','gochisōsama deshita. tanoshikatta desu','Gracias por la comida. ¡Me lo he pasado muy bien!',1], ['いただきます！','itadakimasu','¡Que aproveche!',0,'いただきます es antes de comer.'])
+  ], 'El ramen de Hakata lleva fideos finos. Si te quedas con hambre, pides 替え玉 y te echan más fideos en el mismo caldo.'),
+  // Monte Fuji
+  cabana: C('cabana', 'En la cabaña del Fuji', 'Reserva sitio y entiende a qué hora hay que levantarse.', [
+    { w: 'a', jp: 'こんばんは。なんにんですか。', ro: 'konbanwa. nannin desu ka', es: 'Buenas noches. ¿Cuántas personas son?' },
+    ME(['ふたりです。','futari desu','Somos dos.',1], ['ふたつです。','futatsu desu','Son dos (cosas).',0,'Para personas: ふたり.']),
+    { w: 'a', jp: 'ばんごはんは 六時から、ひのでは 四時半ごろです。', ro: 'bangohan wa rokuji kara, hinode wa yoji han goro desu', es: 'La cena es a partir de las seis, y el amanecer, hacia las cuatro y media.' },
+    ME(['なんじに おきますか。','nanji ni okimasu ka','¿A qué hora nos levantamos?',1], ['なんじに ねましたか。','nanji ni nemashita ka','¿A qué hora se acostó?',0,'Pregunta por el futuro: 〜ますか.']),
+    { w: 'a', jp: '三時半に おきて ください。さむいですから、ジャケットを きて ください。', ro: 'sanji han ni okite kudasai. samui desu kara, jaketto o kite kudasai', es: 'Levántense a las tres y media. Como hace frío, pónganse la chaqueta.' },
+    ME(['わかりました。ありがとうございます。','wakarimashita. arigatō gozaimasu','Entendido. Muchas gracias.',1], ['あついですね。','atsui desu ne','Qué calor, ¿no?',0,'¡Te acaban de decir que hace frío!'])
+  ], 'Las cabañas del Fuji (山小屋) tienen literas compartidas. Casi todo el mundo se levanta de madrugada para ver desde la cima el 御来光 (goraikō), el amanecer.'),
+  final: C('final', 'En la cima del Fuji', 'Celebra en la cima con otra montañera y despídete.', [
+    { w: 'b', jp: 'おはようございます！ひのでが きれいですね。', ro: 'ohayō gozaimasu! hinode ga kirei desu ne', es: '¡Buenos días! Qué bonito el amanecer, ¿verdad?' },
+    ME(['ほんとうに きれいですね！','hontō ni kirei desu ne','¡Precioso de verdad!',1], ['きれいじゃありません。','kirei ja arimasen','No es bonito.',0,'¡Has subido hasta aquí! Disfrútalo.']),
+    { w: 'b', jp: 'どこから きましたか。', ro: 'doko kara kimashita ka', es: '¿De dónde vienes?' },
+    ME(['スペインから きました。','Supein kara kimashita','Vengo de España.',1], ['スペインまで いきます。','Supein made ikimasu','Voy hasta España.',0,'Te preguntan de dónde vienes: 〜から きました.']),
+    { w: 'b', jp: 'にほんごが じょうずですね！', ro: 'nihongo ga jōzu desu ne', es: '¡Qué bien hablas japonés!' },
+    ME(['いいえ、まだまだです。','iie, mada mada desu','Qué va, aún me queda mucho.',1], ['はい、じょうずです。','hai, jōzu desu','Sí, hablo muy bien.',0,'Ante un elogio, en Japón se responde con modestia: まだまだです.']),
+    { w: 'b', jp: 'きを つけて。がんばって ください！', ro: 'ki o tsukete. ganbatte kudasai', es: '¡Ten cuidado! ¡Mucho ánimo!' },
+    ME(['ありがとう！がんばります！','arigatō! ganbarimasu','¡Gracias! ¡Lo daré todo!',1], ['いただきます！','itadakimasu','¡Que aproveche!',0,'Para despedirte con ánimo: がんばります.'])
+  ], 'Responder まだまだです a un elogio es muy japonés: muestra modestia. Y tú… ¡has llegado a la cima del N5!')
 };
 
 // ===== Cultura =====
@@ -347,7 +634,43 @@ const CULTURE = {
         ['Sin propina', 'No se deja propina en ningún sitio. Si la dejas, pueden salir corriendo detrás de ti para devolvértela.'],
         ['Efectivo', 'Muchos restaurantes pequeños y templos solo aceptan efectivo. Los cajeros de los konbini aceptan tarjetas extranjeras.'],
         ['Precios', 'A veces verás 税込 (impuesto incluido) y 税抜 (sin impuesto).']],
-    q: ['El camarero ha sido amabilísimo. ¿Le dejas propina?', ['No, se agradece con ありがとうございます', 'Sí, un 10 %'], 'La propina no existe en Japón: puede incluso incomodar.'] }
+    q: ['El camarero ha sido amabilísimo. ¿Le dejas propina?', ['No, se agradece con ありがとうございます', 'Sí, un 10 %'], 'La propina no existe en Japón: puede incluso incomodar.'] },
+  kimono: { id: 'u:kimono', t: 'Kimono y yukata', min: 2, charm: 'Kioto',
+    s: [['Kimono (着物)', 'Literalmente «cosa para vestir». De seda, para bodas, ceremonias y Año Nuevo. Se ata con un cinturón ancho: el obi (帯).'],
+        ['Yukata (浴衣)', 'Kimono ligero de algodón para el verano, los festivales y el ryokan.'],
+        ['Izquierda sobre derecha', 'La solapa izquierda va siempre por encima. Al revés solo se viste a los difuntos.'],
+        ['Geiko y maiko', 'En el barrio de Gion, en Kioto, aún trabajan las geiko (geishas) y sus aprendizas, las maiko. No las fotografíes sin permiso.']],
+    q: ['¿Qué solapa va encima al ponerte un yukata?', ['La izquierda', 'La derecha', 'Da igual'], 'Izquierda sobre derecha: al revés es como se viste a los difuntos.'] },
+  shika: { id: 'u:shika', t: 'Los ciervos sagrados de Nara', min: 2, charm: 'Nara',
+    s: [['Mensajeros divinos', 'Según la leyenda, un dios llegó a Nara a lomos de un ciervo blanco. Desde entonces se los protege: hay más de 1000 sueltos por la ciudad.'],
+        ['Shika senbei', 'Solo se les dan las galletas especiales que venden en el parque. Nada de tu comida.'],
+        ['La reverencia', 'Muchos ciervos inclinan la cabeza para pedir galletas. Devuélveles la reverencia.'],
+        ['Con cuidado', 'Son animales salvajes: si ven galletas, empujan y mordisquean. Cuando se acaben, enséñales las manos vacías.']],
+    q: ['Se te acaban las galletas y un ciervo te sigue. ¿Qué haces?', ['Le enseño las manos vacías', 'Le doy mi bocadillo', 'Le hago fotos con flash'], 'Con las manos vacías entiende que no hay más.'] },
+  hashi: { id: 'u:hashi', t: 'Modales en la mesa', min: 2, charm: 'Osaka',
+    s: [['Palillos (箸 はし)', 'Nunca los claves de pie en el arroz ni pases comida de palillo a palillo: los dos gestos recuerdan a los funerales.'],
+        ['Sorber está bien', 'Sorber los fideos (ラーメン, そば) no es de mala educación: dice que están buenos y los enfría.'],
+        ['Al empezar y al acabar', 'いただきます antes de comer y ごちそうさまでした después, con las manos juntas si quieres.'],
+        ['Sirve a los demás', 'No te sirvas tu bebida: sirve a los demás, y ellos te servirán a ti.']],
+    q: ['¿Qué no debes hacer con los palillos?', ['Clavarlos de pie en el arroz', 'Dejarlos en el reposapalillos', 'Coger sushi con ellos'], 'Clavarlos en el arroz recuerda a las ofrendas de los funerales.'] },
+  tsuru: { id: 'u:tsuru', t: 'Las mil grullas de Hiroshima', min: 2, charm: 'Hiroshima',
+    s: [['6 de agosto de 1945', 'La bomba atómica destruyó la ciudad. El Parque Conmemorativo de la Paz y la Cúpula de la Bomba Atómica recuerdan a las víctimas.'],
+        ['Sadako y las grullas', 'Sadako Sasaki enfermó de leucemia por la radiación. Según la tradición, quien pliega mil grullas de papel (千羽鶴 せんばづる) puede pedir un deseo. Ella siguió plegando hasta el final.'],
+        ['Un símbolo de paz', 'Cada año llegan millones de grullas de todo el mundo al Monumento a la Paz de los Niños.'],
+        ['Una ciudad viva', 'Hoy Hiroshima es una ciudad alegre, famosa por su okonomiyaki con fideos y por la isla de Miyajima.']],
+    q: ['¿Qué simbolizan las grullas de papel de Hiroshima?', ['La paz', 'La suerte en el juego', 'El Año Nuevo'], 'Desde la historia de Sadako, las mil grullas son un símbolo mundial de paz.'] },
+  yatai: { id: 'u:yatai', t: 'Los yatai de Fukuoka', min: 2, charm: 'Fukuoka',
+    s: [['Qué son', 'Puestos de comida sobre ruedas que se montan cada tarde junto al río, en Nakasu, y se desmontan de madrugada. Fukuoka tiene unos cien: más que ninguna otra ciudad.'],
+        ['Cómo funcionan', 'Unos 8 o 10 asientos alrededor de la barra. Compartes sitio con desconocidos y charlas con el cocinero.'],
+        ['Etiqueta', 'Pide al menos un plato y una bebida, no te quedes mucho si hay cola y lleva efectivo.'],
+        ['Qué pedir', 'Ramen tonkotsu, yakitori (brochetas), oden (guiso) y gyoza.']],
+    q: ['Hay cola en el yatai y ya has terminado. ¿Qué haces?', ['Pago y dejo el sitio', 'Pido otra bebida y me quedo una hora', 'Pido la cuenta dentro de un rato'], 'Los yatai son pequeños: se cede el sitio.'] },
+  shogatsu: { id: 'u:shogatsu', t: 'Año Nuevo y festivales', min: 2, charm: 'Monte Fuji',
+    s: [['お正月 おしょうがつ', 'El Año Nuevo es la fiesta más importante. Se visita un santuario (初詣 はつもうで) y se compran amuletos nuevos (お守り).'],
+        ['初日の出', 'Ver el primer amanecer del año trae suerte. El más codiciado es el que se ve desde la cima del Fuji.'],
+        ['Postales', 'Se envían postales de Año Nuevo (年賀状 ねんがじょう) y Correos las entrega todas el 1 de enero.'],
+        ['Matsuri', 'En verano hay festivales (祭り まつり) con yukata, puestos de comida y fuegos artificiales (花火 はなび).']],
+    q: ['¿Qué es el 初詣 (hatsumōde)?', ['La primera visita del año a un santuario', 'Una comida de verano', 'Un tipo de kimono'], 'Visitar un santuario los primeros días del año es la gran tradición de Año Nuevo.'] }
 };
 
 // ===== Etapas =====
@@ -381,12 +704,35 @@ const STAGES = [
       vocabLesson('n1', 'Los números'), kanjiLesson('nk1', 'Kanji: del uno al diez', '一二三四五六七八九十'), gram('g:num'),
       vocabLesson('n2', 'De compras'), kanjiLesson('nk2', 'Kanji: cien, mil, yen…', '百千万円'), gram('g:ikura'), gram('g:kudasai'), cult('dinero'), conv('precio'),
       vocabLesson('n3', 'La hora'), kanjiLesson('nk3', 'Kanji: hora, mitad, ahora', '時半今午'), gram('g:ji'), conv('hora')] },
-  { id: 'kioto', city: 'Kioto', jp: '京都', topic: 'Verbos en ます', rank: 5, soon: true, kanji: '行来見食飲聞読書話買休出入' },
-  { id: 'nara', city: 'Nara', jp: '奈良', topic: 'Partículas を, に, で, へ', rank: 6, soon: true, kanji: '上下中外右左前後東西南北間' },
-  { id: 'osaka', city: 'Osaka', jp: '大阪', topic: 'Adjetivos い y な', rank: 7, soon: true, kanji: '大小高安新古長白多少' },
-  { id: 'hiroshima', city: 'Hiroshima', jp: '広島', topic: 'Forma て y peticiones', rank: 8, soon: true, kanji: '父母気天雨電車会店駅' },
-  { id: 'fukuoka', city: 'Fukuoka', jp: '福岡', topic: 'Pasado, planes y deseos', rank: 9, soon: true, kanji: '月火水木金土曜毎週年' },
-  { id: 'fuji', city: 'Monte Fuji', jp: '富士山', topic: 'Simulacro N5', rank: 10, soon: true, kanji: '山川国校社' }
+  { id: 'kioto', city: 'Kioto', jp: '京都', topic: 'Verbos en ます', rank: 5, boss: 'El nue del palacio imperial',
+    items: [
+      vocabLesson('k5a', 'Verbos del día a día'), gram('g:masu'), kanjiLesson('kk1', 'Kanji: ir, venir, ver, comer…', '行来見食飲聞読'), gram('g:wo'),
+      vocabLesson('k5b', 'Verbos de acción'), conv('planes'), kanjiLesson('kk2', 'Kanji: escribir, hablar, comprar…', '書話買休出入'),
+      vocabLesson('k5c', 'Templos y rutinas'), gram('g:freq'), gram('g:mashou'), cult('kimono'), conv('kimono')] },
+  { id: 'nara', city: 'Nara', jp: '奈良', topic: 'Lugares: に, で, あります', rank: 6, boss: 'El gran ciervo dorado',
+    items: [
+      vocabLesson('n6a', 'Lugares de la ciudad'), gram('g:ni'), kanjiLesson('rk1', 'Kanji: arriba, abajo, dentro…', '上下中外右左前'), gram('g:de'),
+      vocabLesson('n6b', 'Dónde está: posiciones'), conv('camino'), kanjiLesson('rk2', 'Kanji: detrás y puntos cardinales', '後東西南北間'),
+      vocabLesson('n6c', 'Nara: ciervos y Buda'), gram('g:aru'), gram('g:doko'), cult('shika'), conv('shika')] },
+  { id: 'osaka', city: 'Osaka', jp: '大阪', topic: 'Adjetivos い y な', rank: 7, boss: 'El tanuki glotón de Dōtonbori',
+    items: [
+      vocabLesson('o7a', 'Adjetivos い'), gram('g:iadj'), kanjiLesson('ok1', 'Kanji: grande, pequeño, alto…', '大小高安新'), gram('g:adjn'),
+      vocabLesson('o7b', 'Adjetivos な y gustos'), gram('g:naadj'), conv('gustos'), kanjiLesson('ok2', 'Kanji: viejo, largo, blanco…', '古長白多少'),
+      vocabLesson('o7c', 'Comida de Osaka'), gram('g:suki'), cult('hashi'), conv('okonomi')] },
+  { id: 'hiroshima', city: 'Hiroshima', jp: '広島', topic: 'Forma て y peticiones', rank: 8, boss: 'El dragón del mar interior',
+    items: [
+      vocabLesson('h8a', 'Familia y tiempo'), gram('g:te'), kanjiLesson('hk3', 'Kanji: padre, madre, cielo, lluvia', '父母気天雨'), gram('g:kudasai2'),
+      vocabLesson('h8b', 'Transportes'), conv('shinkansen'), kanjiLesson('hk4', 'Kanji: tren, reunirse, tienda, estación', '電車会店駅'),
+      vocabLesson('h8c', 'Pedir cosas'), gram('g:teiru'), gram('g:temo'), cult('tsuru'), conv('foto')] },
+  { id: 'fukuoka', city: 'Fukuoka', jp: '福岡', topic: 'Pasado y deseos', rank: 9, boss: 'El nekomata del puerto de Hakata',
+    items: [
+      vocabLesson('f9a', 'Los días de la semana'), gram('g:mashita'), kanjiLesson('fk1', 'Kanji: luna, fuego, agua…', '月火水木金土'), gram('g:made'),
+      vocabLesson('f9b', 'Ayer, esta semana, el año que viene'), gram('g:katta'), conv('weekend'), kanjiLesson('fk2', 'Kanji: semana, cada, año', '曜毎週年'),
+      vocabLesson('f9c', 'Noche de yatai'), gram('g:tai'), cult('yatai'), conv('yatai')] },
+  { id: 'fuji', city: 'Monte Fuji', jp: '富士山', topic: 'Repaso y simulacro N5', rank: 10, boss: 'El Rey Oni del Fuji', final: true,
+    items: [
+      vocabLesson('z10a', 'Naturaleza'), gram('g:count'), vocabLesson('z10b', 'Contar cosas y personas'), kanjiLesson('zk1', 'Kanji: montaña, río, país…', '山川国校社'),
+      gram('g:ga'), conv('cabana'), vocabLesson('z10c', 'Palabras de examen'), gram('g:kara'), gram('g:dou'), cult('shogatsu'), conv('final')] }
 ];
 
 // Rangos: índice = etapas superadas

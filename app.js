@@ -435,7 +435,7 @@ function quiz(opts) {
     const q = v.qs[v.i], boss = !!opts.lives;
     const pct = Math.round(v.i * 100 / total());
     const head = boss
-      ? `<div class="top" style="justify-content:space-between"><button class="x dk" data-a="quit" aria-label="Salir">${ICON.x}</button><span class="k">Jefe · ${esc(opts.city)}</span><div class="row" style="gap:4px" role="img" aria-label="${v.lives} de 3 vidas">${[0, 1, 2].map(i => ICON.heart(i < v.lives)).join('')}</div></div>
+      ? `<div class="top" style="justify-content:space-between"><button class="x dk" data-a="quit" aria-label="Salir">${ICON.x}</button><span class="k">Jefe · ${esc(opts.city)}</span><div class="row" style="gap:4px" role="img" aria-label="${v.lives} de ${opts.lives} vidas">${Array.from({ length: opts.lives }, (_, i) => ICON.heart(i < v.lives)).join('')}</div></div>
          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">${oniSvg(v.hp)}<div style="font-family:var(--hd);font-size:20px;font-weight:700">${esc(opts.bossName)}</div>
          <div style="width:100%"><div class="row sp small" style="color:#CFC6B8;margin-bottom:4px"><span>Vida del jefe</span><span>${v.hp} / 100</span></div><div class="hp"><i style="width:${v.hp}%"></i></div></div></div>`
       : `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.x}</button><div class="bar" style="flex:1;height:10px"><i style="width:${pct}%"></i></div><span style="font-weight:600;font-size:14px">${v.i + 1}/${total()}</span></div>
@@ -646,16 +646,22 @@ function startCult(stage, item) {
 // Jefe del fin de semana
 function startBoss(stageId) {
   const s = STAGES.find(x => x.id === stageId) || curStage();
-  const ids = stageItems(s).filter(i => i.cards).flatMap(i => i.cards);
-  const grams = stageItems(s).filter(i => i.type === 'gram').flatMap(i => GRAMMAR[i.id].q.map(([q, o, ex]) => ({ id: i.id, mode: 'g', prompt: `<div class="jp" style="font-size:22px;font-weight:700;line-height:1.5">${esc(q)}</div>`, ans: o[0], opts: shuffle(o), jpo: true, ex })));
-  const qs = shuffle([...pick(ids, grams.length ? 9 : 12).map(id => { const m = Math.random() < .5 ? 'rev' : 'fwd'; return Object.assign(makeQ(id, m), { mode: m }); }), ...pick(grams, 3)]);
+  // El jefe final del Fuji es un simulacro del N5: pregunta de todo el viaje (sin el kana suelto)
+  const pool = s.final ? STAGES.filter(x => x.rank >= 3) : [s];
+  const its = pool.flatMap(stageItems);
+  const ids = its.filter(i => i.cards).flatMap(i => i.cards);
+  const grams = its.filter(i => i.type === 'gram').flatMap(i => GRAMMAR[i.id].q.map(([q, o, ex]) => ({ id: i.id, mode: 'g', prompt: `<div class="jp" style="font-size:22px;font-weight:700;line-height:1.5">${esc(q)}</div>`, ans: o[0], opts: shuffle(o), jpo: true, ex })));
+  const nG = s.final ? 7 : grams.length ? 3 : 0, nC = s.final ? 17 : grams.length ? 9 : 12;
+  const lives = s.final ? 5 : 3, needed = s.final ? 16 : 8;
+  const qs = shuffle([...pick(ids, nC).map(id => { const m = Math.random() < .5 ? 'rev' : 'fwd'; return Object.assign(makeQ(id, m), { mode: m }); }), ...pick(grams, nG)]);
   const firstWin = !S.won.includes(s.id); qctx = [];
-  open(quiz({ qs, lives: 3, needed: 8, city: s.city, bossName: s.boss,
+  open(quiz({ qs, lives, needed, city: s.city, bossName: s.boss,
     end: vv => {
-      const win = vv.right >= 8;
-      if (win && firstWin) { S.won.push(s.id); addXp(200); save(); }
-      return win ? resultView({ k: '印', t: '¡Has vencido a ' + s.boss + '!' }, [['Sello', s.city + ' ' + s.jp], ['Nuevo rango', RANKS[s.rank].n + ' · cinturón ' + RANKS[s.rank].belt], ['XP', firstWin ? '+200' : '+0']], 'Seguir el viaje', STAGES[STAGES.indexOf(s) + 1] ? `<div class="small">Se abre ${STAGES[STAGES.indexOf(s) + 1].city}.</div>` : '')
-        : resultView({ k: '鬼', t: 'El jefe resiste…' }, [['Aciertos', vv.right + ' de 8 necesarios'], ['Consejo', 'Repasa y vuelve a intentarlo']], 'Volver al dojo');
+      const win = vv.right >= needed;
+      if (win && firstWin) { S.won.push(s.id); addXp(s.final ? 500 : 200); save(); }
+      const nx = STAGES[STAGES.indexOf(s) + 1];
+      return win ? resultView({ k: s.final ? '段' : '印', t: s.final ? '¡Has conquistado el Fuji!' : '¡Has vencido a ' + s.boss + '!' }, [['Sello', s.city + ' ' + s.jp], ['Nuevo rango', RANKS[s.rank].n + ' · cinturón ' + RANKS[s.rank].belt], ['XP', firstWin ? (s.final ? '+500' : '+200') : '+0']], nx ? 'Seguir el viaje' : 'Volver al dojo', nx ? `<div class="small">Se abre ${nx.city}.</div>` : s.final ? '<div class="small">Has completado el temario del N5. Sigue con el repaso diario para mantenerlo fresco y, cuando quieras, preséntate al examen. がんばって！</div>' : '')
+        : resultView({ k: '鬼', t: 'El jefe resiste…' }, [['Aciertos', vv.right + ' de ' + needed + ' necesarios'], ['Consejo', 'Repasa y vuelve a intentarlo']], 'Volver al dojo');
     } }));
 }
 function startItem(stage, item) {
@@ -710,7 +716,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v5 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v6 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
