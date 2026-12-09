@@ -124,7 +124,7 @@ async function elClip(t, vid, fetchIt = true) {
   const r = await fetch(EL + 'text-to-speech/' + vid + '?output_format=mp3_44100_64', { method: 'POST',
     headers: { 'xi-api-key': elKey(), 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
     body: JSON.stringify({ text: t, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.55, similarity_boost: 0.75 } }) });
-  if (!r.ok) throw new Error('el' + r.status);
+  if (!r.ok) { let d = ''; try { const j = await r.json(); d = (j.detail && (j.detail.message || j.detail.status)) || j.message || ''; } catch (_) {} throw new Error('el' + r.status + (d ? ' · ' + d : '')); }
   const b = await r.blob(); await c.put(k, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }));
   ls('dj-el-used', String(+(ls('dj-el-used') || 0) + t.length));
   return b;
@@ -161,7 +161,7 @@ async function say(t, alt) {
         await new Promise(res => { player.onended = player.onerror = player.onpause = () => res(); });
         return;
       }
-    } catch (e) { if (/^el40[13]/.test(e.message)) toast('ElevenLabs no acepta la clave (revísala en Ajustes)'); else if (/^el/.test(e.message)) toast('ElevenLabs: ' + e.message.slice(2) + ' · uso la voz del iPhone'); }
+    } catch (e) { if (/^el40[13]/.test(e.message)) toast('ElevenLabs no acepta la clave (revísala en Ajustes)'); else if (/^el402/.test(e.message)) toast('Esa voz necesita plan de pago: elige una «predeterminada (gratis)»'); else if (/^el/.test(e.message)) toast('ElevenLabs: ' + e.message.slice(2) + ' · uso la voz del iPhone'); }
   }
   if (my === sayTok) await synth(t);
 }
@@ -170,7 +170,7 @@ async function elLoadVoices() {
   const r = await fetch(EL + 'voices', { headers: { 'xi-api-key': elKey() } });
   if (!r.ok) throw new Error('el' + r.status);
   const j = await r.json();
-  elList = (j.voices || []).map(v => { const l = v.labels || {}; return { id: v.voice_id, name: v.name, ja: /japan|ja/i.test((l.language || '') + ' ' + (l.accent || '') + ' ' + (v.fine_tuning && v.fine_tuning.language || '')), desc: [l.language, l.accent, l.gender, l.age, v.category === 'premade' ? 'predeterminada' : 'tuya'].filter(Boolean).join(' · ') }; })
+  elList = (j.voices || []).map(v => { const l = v.labels || {}; return { id: v.voice_id, name: v.name, ja: /japan|ja/i.test((l.language || '') + ' ' + (l.accent || '') + ' ' + (v.fine_tuning && v.fine_tuning.language || '')), desc: [l.language, l.accent, l.gender, l.age, v.category === 'premade' ? 'predeterminada (gratis)' : 'de la biblioteca'].filter(Boolean).join(' · ') }; })
     .sort((a, b) => b.ja - a.ja);
 }
 async function sayAll(list) { const my = ++seqTok; for (const [t, alt] of list) { if (my !== seqTok) return; await say(t, alt); if (my !== seqTok) return; await new Promise(r => setTimeout(r, 250)); } }
@@ -710,7 +710,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v4 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v5 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
@@ -747,7 +747,7 @@ document.addEventListener('click', e => {
     eltest: async () => { const old = ls('dj-el-va'); ls('dj-el-va', val); const tmp = ls('dj-el-vb'); ls('dj-el-vb', val); try { await say('こんにちは。にほんごを べんきょう しましょう。'); } finally { ls('dj-el-va', old); ls('dj-el-vb', tmp); } },
     eldl: async () => {
       const m = $('#dlMsg'), list = allClips().filter(c => !c[1] || ls('dj-el-vb')); let n = 0, fail = 0, i = 0;
-      const work = async () => { while (i < list.length) { const [t, alt] = list[i++]; try { await elClip(t, elVoice(alt)); } catch (e) { fail++; if (/40[123]|429/.test(e.message)) { i = list.length; m.textContent = 'ElevenLabs ha dicho que no (' + e.message.slice(2) + '). Puede que se hayan acabado los créditos del mes.'; return; } } n++; if (m.isConnected) m.textContent = 'Descargando… ' + n + ' de ' + list.length; } };
+      const work = async () => { while (i < list.length) { const [t, alt] = list[i++]; try { await elClip(t, elVoice(alt)); } catch (e) { fail++; if (/40[123]|429/.test(e.message)) { i = list.length; m.textContent = 'ElevenLabs ha dicho que no (' + e.message.slice(2) + ').' + (/^el402/.test(e.message) ? ' Con el plan gratis, elige voces «predeterminada (gratis)» como 1 y 2.' : ''); return; } } n++; if (m.isConnected) m.textContent = 'Descargando… ' + n + ' de ' + list.length; } };
       await Promise.all([work(), work()]);
       if (m.isConnected && !/dicho/.test(m.textContent)) m.textContent = '¡Listo! ' + (n - fail) + ' audios en el móvil' + (fail ? ' (' + fail + ' fallaron: vuelve a pulsar)' : '') + ' · ' + (+(ls('dj-el-used') || 0)) + ' caracteres usados.';
     },
