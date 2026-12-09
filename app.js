@@ -710,7 +710,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v3 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v4 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
@@ -781,4 +781,9 @@ function splash() {
 }
 checkStreak(); render(); splash();
 pullBackup().then(sendMinutes);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Actualizaciones: busca una versión nueva al abrir y al volver a la app, y recarga sola si llega
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.register('sw.js').then(r => { r.update(); document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update(); }); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || reloaded || inSession) return; reloaded = true; location.reload(); });
+}
