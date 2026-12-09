@@ -104,15 +104,106 @@ const MNEMO = {
   'k:n': 'Una boca sonriendo de lado: nnn.'
 };
 
+// Cómo suena cada kana cuando no es igual que en español
+const SOUND = {
+  u: 'Como nuestra «u», pero con los labios más relajados. A final de palabra casi no se oye.',
+  shi: 'No es «si»: es «shi», con la «sh» del inglés «she».', chi: 'Como «chi» de «chico».',
+  tsu: 'Una «ts» pegada, como al final de «pizza»: tsu. No es «tu».', fu: 'Sopla con los labios casi juntos, sin tocar los dientes: entre «f» y «j» suave.',
+  ha: 'Una h aspirada, más suave que nuestra j.', hi: 'Una h aspirada, muy suave, casi un soplo: hi.', he: 'Una h aspirada, más suave que nuestra j.', ho: 'Una h aspirada, más suave que nuestra j.',
+  su: 'La u final casi no se oye: です suena «des».',
+  ra: 'Un toque rápido de lengua, como la r de «pero», nunca la de «perro». A veces suena casi como una l.',
+  ri: 'Un toque rápido de lengua, como la r de «pero».', ru: 'Un toque rápido de lengua, como la r de «pero».', re: 'Un toque rápido de lengua, como la r de «pero».', ro: 'Un toque rápido de lengua, como la r de «pero».',
+  n: 'Es una sílaba entera, aunque sea una sola letra: ほん = ho-n, dos tiempos.', wo: 'Se pronuncia «o». Solo se usa como partícula.',
+  ga: 'Siempre g suave, como en «gato».', gi: 'Es «gui» (como «guiso»), nunca «ji».', ge: 'Es «gue» (como «guerra»), nunca «je».',
+  za: 'Una z que zumba, como la del inglés «zoo», no la z española.', zu: 'Una z que zumba, como la del inglés «zoo».', ze: 'Una z que zumba, como la del inglés «zoo».', zo: 'Una z que zumba, como la del inglés «zoo».',
+  ji: 'Como la «j» del inglés «jeans», no como nuestra j.', ya: 'Como «ya» en español.', yu: 'Como «yu» en «yugo».', yo: 'Como «yo» en español.'
+};
+
+// Una palabra de ejemplo para cada kana (no hace falta leerla entera todavía) · [palabra, rōmaji, español]
+const EXW = {
+  h: { a: ['あさ','asa','mañana (temprano)'], i: ['いぬ','inu','perro'], u: ['うみ','umi','mar'], e: ['えき','eki','estación'], o: ['おちゃ','ocha','té'],
+    ka: ['かさ','kasa','paraguas'], ki: ['きもの','kimono','kimono'], ku: ['くるま','kuruma','coche'], ke: ['けさ','kesa','esta mañana'], ko: ['こども','kodomo','niño'],
+    sa: ['さくら','sakura','cerezo'], shi: ['しお','shio','sal'], su: ['すし','sushi','sushi'], se: ['せんせい','sensei','profesor'], so: ['そら','sora','cielo'],
+    ta: ['たこ','tako','pulpo'], chi: ['ちず','chizu','mapa'], tsu: ['つき','tsuki','luna'], te: ['て','te','mano'], to: ['とり','tori','pájaro'],
+    na: ['なつ','natsu','verano'], ni: ['にほん','Nihon','Japón'], nu: ['いぬ','inu','perro'], ne: ['ねこ','neko','gato'], no: ['のり','nori','alga nori'],
+    ha: ['はな','hana','flor'], hi: ['ひと','hito','persona'], fu: ['ふじさん','Fuji-san','monte Fuji'], he: ['へや','heya','habitación'], ho: ['ほし','hoshi','estrella'],
+    ma: ['まど','mado','ventana'], mi: ['みみ','mimi','oreja'], mu: ['むし','mushi','insecto'], me: ['め','me','ojo'], mo: ['もも','momo','melocotón'],
+    ya: ['やま','yama','montaña'], yu: ['ゆき','yuki','nieve'], yo: ['よる','yoru','noche'],
+    ra: ['そら','sora','cielo'], ri: ['りんご','ringo','manzana'], ru: ['くるま','kuruma','coche'], re: ['れきし','rekishi','historia'], ro: ['いろ','iro','color'],
+    wa: ['わたし','watashi','yo'], wo: ['ほんを よむ','hon o yomu','leer un libro'], n: ['ほん','hon','libro'] },
+  k: { a: ['アイス','aisu','helado'], i: ['イギリス','Igirisu','Reino Unido'], u: ['ウイスキー','uisukī','whisky'], e: ['エアコン','eakon','aire acondicionado'], o: ['オレンジ','orenji','naranja'],
+    ka: ['カメラ','kamera','cámara'], ki: ['キス','kisu','beso'], ku: ['クラス','kurasu','clase'], ke: ['ケーキ','kēki','tarta'], ko: ['コーヒー','kōhī','café'],
+    sa: ['サラダ','sarada','ensalada'], shi: ['シャツ','shatsu','camisa'], su: ['スープ','sūpu','sopa'], se: ['セーター','sētā','jersey'], so: ['ソファ','sofa','sofá'],
+    ta: ['タクシー','takushī','taxi'], chi: ['チーズ','chīzu','queso'], tsu: ['ツアー','tsuā','tour'], te: ['テレビ','terebi','tele'], to: ['トマト','tomato','tomate'],
+    na: ['ナイフ','naifu','cuchillo'], ni: ['テニス','tenisu','tenis'], nu: ['カヌー','kanū','canoa'], ne: ['ネクタイ','nekutai','corbata'], no: ['ノート','nōto','cuaderno'],
+    ha: ['ハンバーガー','hanbāgā','hamburguesa'], hi: ['コーヒー','kōhī','café'], fu: ['フランス','Furansu','Francia'], he: ['ヘリコプター','herikoputā','helicóptero'], ho: ['ホテル','hoteru','hotel'],
+    ma: ['マスク','masuku','mascarilla'], mi: ['ミルク','miruku','leche'], mu: ['ゲーム','gēmu','videojuego'], me: ['メニュー','menyū','menú'], mo: ['モデル','moderu','modelo'],
+    ya: ['タイヤ','taiya','neumático'], yu: ['ユーロ','yūro','euro'], yo: ['ヨーグルト','yōguruto','yogur'],
+    ra: ['ラジオ','rajio','radio'], ri: ['リモコン','rimokon','mando a distancia'], ru: ['ホテル','hoteru','hotel'], re: ['レモン','remon','limón'], ro: ['ロボット','robotto','robot'],
+    wa: ['ワイン','wain','vino'], n: ['パン','pan','pan'] }
+};
+
+// Lo que se cuenta antes de cada lección de kana
+const KNOTE = {
+  'h:a-i': 'Empezamos por las vocales: son la base de todo. En japonés solo hay cinco y suenan igual que en español. Hoy, solo dos: あ (a) e い (i).\n\nCon cada una: mírala, escúchala, repásala con el dedo y lee su truco en voz alta. Decirlo ayuda a recordarlo.',
+  'h:u-e': 'Dos vocales más: う (u) y え (e).\n\nFíjate en que las dos llevan una rayita arriba, como un sombrerito. Lo que las distingue es lo de abajo: う es una curva que se abre; え tiene una patita en zigzag.',
+  'h:o': 'La última vocal: お (o). Se parece mucho a あ (a). El truco para no confundirlas: お lleva una «pelota» suelta arriba a la derecha.\n\nCon esta ya tendrás las cinco, en el orden japonés: あ い う え お (a, i, u, e, o).',
+  'h:ka-ki': 'Empieza la fila K. Todas sus sílabas son k + una de las vocales que ya sabes: ka, ki, ku, ke, ko. No hay sonidos nuevos que aprender, solo formas.\n\nHoy: か (ka) y き (ki).',
+  'h:ku-ke': 'Ahora く (ku), la más fácil: un solo trazo, como el pico de un pájaro; y け (ke).\n\nPista: か y け tienen las dos un palito a la izquierda. La diferencia está a la derecha.',
+  'h:ko': 'こ (ko): dos rayas cortas, una encima de otra. Con ella completas la fila K: か き く け こ.\n\nDila en voz alta varias veces, como una cantinela: ka-ki-ku-ke-ko.',
+  'h:sa-shi': 'Fila S: s + vocal. Pero ojo, la primera excepción: la i no da «si», sino し (shi), como el «sh» inglés.\n\nHoy: さ (sa) y し (shi).',
+  'h:su-se': 'す (su) y せ (se).\n\nTruco de pronunciación: en japonés la u final casi no se oye. です suena «des». Por eso す, al final de una palabra, suena casi como una s.',
+  'h:so': 'そ (so) cierra la fila S: さ し す せ そ.\n\nCántala: sa-shi-su-se-so. Ya llevas 15 caracteres.',
+  'h:ta-chi-tsu': 'Fila T, con dos excepciones: ち no es «ti» sino «chi», y つ no es «tu» sino «tsu».\n\nHoy van tres: た (ta), ち (chi) y つ (tsu).',
+  'h:te-to': 'て (te) y と (to). Curiosidad: て significa «mano», ¡y ya la puedes leer!\n\nCon ellas completas la fila T: た ち つ て と.',
+  'h:na-ni-nu': 'Fila N: n + vocal, sin sorpresas. な (na), に (ni) y ぬ (nu).\n\nOjo con ぬ: no la confundas con め (me), que verás pronto. ぬ tiene un lacito al final.',
+  'h:ne-no': 'ね (ne) y の (no).\n\nの es de las más usadas del japonés: es la partícula «de» (わたしの = mío). La verás por todas partes.',
+  'h:ha-hi-fu': 'Fila H: una h aspirada, más suave que nuestra j. Excepción: ふ suena «fu», soplando.\n\nUn secreto: cuando は va de partícula, se lee «wa». Lo verás en Hakone.',
+  'h:he-ho': 'へ (he) y ほ (ho). へ es casi igual en hiragana y en katakana: un regalo.\n\nCuando へ es partícula («hacia») se lee «e».',
+  'h:ma-mi-mu': 'Fila M: m + vocal. ま (ma), み (mi) y む (mu).\n\nYa llevas más de la mitad del hiragana. ¡Vas muy bien!',
+  'h:me-mo': 'め (me) y も (mo).\n\nOjo con め y ぬ: め no tiene lazo y ぬ sí. Y も significa «también»: わたしも = yo también.',
+  'h:ya-yu-yo': 'Fila Y: solo tiene tres, や (ya), ゆ (yu) y よ (yo). Las sílabas «yi» y «ye» desaparecieron del japonés hace siglos.',
+  'h:ra-ri-ru': 'Fila R. La r japonesa es un toque rápido de lengua, como la r de «pero», nunca la de «perro». A veces suena casi como una l.\n\nHoy: ら (ra), り (ri) y る (ru).',
+  'h:re-ro': 'れ (re) y ろ (ro).\n\nOjo: ろ y る se parecen. る tiene un lazo abajo y ろ no.',
+  'h:wa-wo-n': '¡Las últimas!\n• わ (wa).\n• を (wo): se pronuncia «o» y solo se usa como partícula.\n• ん (n): el único kana que es solo una consonante.\n\nTras esta lección sabrás leer todo el hiragana básico.',
+  'h:ga-gi-gu-ge-go': 'Primer adorno: las comillas ゛. Con ellas, la fila K pasa a sonar con g: か → が.\n\nSon los kana que ya sabes, así que esta lección va más rápida.',
+  'h:za-ji-zu-ze-zo': 'さ + ゛ = ざ. La z japonesa zumba, como en el inglés «zoo». Y じ suena «ji», como en el inglés «jeans», no como nuestra j.',
+  'h:da-de-do': 'た + ゛ = だ. Solo tres de uso normal: だ, で y ど. ぢ y づ existen, pero casi no se usan.',
+  'h:ba-bi-bu-be-bo': 'は + ゛ = ば. La fila H con comillas suena con b.',
+  'h:pa-pi-pu-pe-po': 'は + ゜ (el circulito) = ぱ. La fila H con circulito suena con p. Es el único sitio donde se usa el circulito.',
+  'k:a-i-u': 'Empieza el katakana. ¡Ya sabes cómo suena todo! Solo aprendes formas nuevas, más rectas y angulosas.\n\nMuchas vienen del mismo kanji que su pareja en hiragana, por eso a veces se parecen: カ/か, キ/き, ヘ/へ, リ/り, モ/も, セ/せ, ヤ/や. En cada ficha verás su pareja.',
+  'k:sa-shi-su': 'Ojo a la pareja más traicionera del katakana: シ (shi) y ツ (tsu). En シ las rayitas están tumbadas y el trazo largo sube de abajo arriba. En ツ las rayitas están de pie y el trazo baja.',
+  'k:se-so': 'Otra pareja difícil: ソ (so) y ン (n), que verás pronto. ソ tiene la rayita de pie; ン, tumbada, como una sonrisa.',
+  'k:wa-wo-n': 'ワ (wa), ヲ (wo, casi no se usa nunca) y ン (n). Recuerda: ン tiene la rayita tumbada, ソ de pie.'
+};
+
 // Cápsulas «Cómo funciona»: la lógica del japonés, antes de cada salto
 const LOGIC = {
   escritura: { id: 'x:escritura', t: 'Cómo se escribe el japonés', min: 3,
     s: [['Tres sistemas', 'Hiragana (ひらがな) para palabras japonesas y gramática; katakana (カタカナ) para palabras extranjeras; kanji (漢字) para el significado. Una frase normal los mezcla: 私はコーヒーを飲みます.'],
         ['Sílabas, no letras', 'Cada kana es una sílaba entera: か = ka. No se deletrea: se lee carácter a carácter. Y solo hay 5 vocales, que suenan igual que en español: a, i, u, e, o. ¡Ventaja para hispanohablantes!'],
         ['Una tabla de 5 columnas', 'Los kana forman una tabla: las 5 vocales combinadas con k, s, t, n, h, m, y, r, w. Cuando sepas la fila de か (ka, ki, ku, ke, ko), sabrás cómo suena una fila entera.'],
-        ['Cómo vas a aprender', '2 o 3 caracteres por lección, con un truco visual para cada uno. Luego los repites muchas veces, lees palabras de verdad y la app te los vuelve a preguntar los días siguientes. Vale más poco cada día que mucho de golpe.'],
         ['El romaji', 'El rōmaji es el japonés escrito con nuestras letras. Te ayuda al principio y se irá retirando.']],
     q: ['¿Qué representa normalmente un kana como か?', ['Una sílaba: ka', 'Una letra: k', 'Una palabra entera'], 'Cada kana es una sílaba.'] },
+  memoria: { id: 'x:memoria', t: 'Cómo vas a aprender (y recordar)', min: 2,
+    s: [['Poco a poco', 'Al principio, 1 o 2 caracteres por lección. Primero ves uno, lo practicas, luego el siguiente… y al final los mezclas todos.'],
+        ['Imágenes absurdas', 'Cada kana tiene un truco: una imagen que une su forma con su sonido. Cuanto más absurda y visual, mejor se queda. Imagínala de verdad unos segundos.'],
+        ['En voz alta', 'Di el sonido en voz alta cada vez que lo veas. Ver + oír + decir se graba mucho mejor que solo mirar.'],
+        ['Con el dedo', 'Repasar la forma con el dedo activa la memoria del movimiento. No hace falta que quede bonito.'],
+        ['Fallar es parte del método', 'Lo que fallas te sale otra vez al final de la lección. Y al día siguiente la app te lo vuelve a preguntar, luego a los 2 días, a los 4… Así pasa a la memoria de largo plazo. No te saltes el repaso.']],
+    q: ['¿Qué ayuda más a recordar un kana?', ['Verlo, decirlo en voz alta e imaginar su truco', 'Mirarlo muchas veces en silencio', 'Estudiarlos todos de golpe el domingo'], 'Ver, oír, decir e imaginar: cuantos más sentidos, mejor.'] },
+  sonidos: { id: 'x:sonidos', t: 'Cómo suena el japonés', min: 2,
+    s: [['Cinco vocales', 'a, i, u, e, o: las mismas que en español. Gran ventaja: no hay vocales raras, como en inglés o en francés.'],
+        ['Todas las sílabas igual de largas', 'El japonés suena regular, como un metrónomo: cada kana dura lo mismo. にほん son tres tiempos: ni-ho-n.'],
+        ['Sin acento fuerte', 'No se golpea una sílaba como en «ca-MI-sa»: se sube o baja un poco el tono. Al principio, habla plano y regular.'],
+        ['Vocales que casi desaparecen', 'La u y la i a veces casi no suenan: です suena «des» y すき, «ski». Lo irás oyendo en los audios.']],
+    q: ['¿Cómo suena normalmente です?', ['«des», con la u casi muda', '«de-su», marcando bien la u', '«dés», con acento fuerte'], 'La u final casi no se oye: «des».'] },
+  tabla: { id: 'x:tabla', t: 'La tabla de los kana', min: 2,
+    s: [['Filas y columnas', 'Los kana se ordenan en una tabla llamada gojūon (五十音, «los cincuenta sonidos»). Columnas: a, i, u, e, o. Filas: las vocales, y luego k, s, t, n, h, m, y, r, w.'],
+        ['La lógica', 'Cada fila es una consonante + las cinco vocales: k + a = か (ka), k + i = き (ki)… Como ya sabes las vocales, en cuanto conoces la consonante sabes cómo suena la fila entera.'],
+        ['Pocas excepciones', 'Solo cuatro se saltan la regla: し (shi), ち (chi), つ (tsu) y ふ (fu). Te avisaré cuando lleguen.'],
+        ['Cántala', 'Diccionarios y listas siguen este orden: a-i-u-e-o, ka-ki-ku-ke-ko… Cantarlo en voz alta te ayuda a recordarlo.']],
+    q: ['Si la fila K es ka, ki, ku, ke, ko… ¿cómo suena la fila N?', ['na, ni, nu, ne, no', 'an, in, un, en, on', 'na, na, na, na, na'], 'Consonante + las cinco vocales.'] },
   tenten: { id: 'x:tenten', t: 'Las comillas ゛ y el circulito ゜', min: 2,
     s: [['Un adorno, 25 sonidos', 'Las dos rayitas ゛ (dakuten o «tenten») hacen el sonido más sonoro: か ka → が ga, さ sa → ざ za, た ta → だ da, は ha → ば ba.'],
         ['El circulito ゜', 'Solo va con la fila H: は ha → ぱ pa, ひ hi → ぴ pi, ふ fu → ぷ pu.'],
@@ -798,8 +889,8 @@ const CULTURE = {
 // ===== Tarjetas (todas juntas) =====
 const CARDS = {};
 for (const row of KANA_ROWS) for (const [r, h] of row.k) {
-  CARDS['h:' + r] = { id: 'h:' + r, t: 'kana', s: 'h', ch: h, ro: r, tip: KANA_TIPS['h:' + r] || null, mn: MNEMO['h:' + r] || null };
-  CARDS['k:' + r] = { id: 'k:' + r, t: 'kana', s: 'k', ch: toKata(h), ro: r, tip: KANA_TIPS['k:' + r] || null, mn: MNEMO['k:' + r] || null };
+  CARDS['h:' + r] = { id: 'h:' + r, t: 'kana', s: 'h', ch: h, ro: r, tip: KANA_TIPS['h:' + r] || null, mn: MNEMO['h:' + r] || null, snd: SOUND[r] || null, ex: EXW.h[r] || null };
+  CARDS['k:' + r] = { id: 'k:' + r, t: 'kana', s: 'k', ch: toKata(h), ro: r, tip: KANA_TIPS['k:' + r] || null, mn: MNEMO['k:' + r] || null, snd: SOUND[r] || null, ex: EXW.k[r] || null, pair: h };
 }
 for (const k in VOCAB) for (const v of VOCAB[k]) CARDS[v.id] = Object.assign({ t: 'vocab' }, v);
 for (const x of KJ) CARDS[x.id] = Object.assign({ t: 'kanji' }, x);
@@ -831,10 +922,10 @@ const cult = id => ({ id: 'u:' + id, type: 'cult', title: CULTURE[id].t });
 const STAGES = [
   { id: 'tokio', city: 'Tokio', jp: '東京', topic: 'Hiragana, paso a paso', rank: 1, boss: 'El kappa del río Sumida',
     items: kanaPath('h', [
-      logic('escritura'),
-      ['a', 'i', 'u'], ['e', 'o'], { read: 'a' },
-      ['ka', 'ki', 'ku'], ['ke', 'ko'], { read: 'ka' }, { rev: 1 },
-      ['sa', 'shi', 'su'], ['se', 'so'], { read: 'sa' },
+      logic('escritura'), logic('memoria'), logic('sonidos'),
+      ['a', 'i'], ['u', 'e'], ['o'], { read: 'a' }, logic('tabla'),
+      ['ka', 'ki'], ['ku', 'ke'], ['ko'], { read: 'ka' }, { rev: 1 },
+      ['sa', 'shi'], ['su', 'se'], ['so'], { read: 'sa' },
       ['ta', 'chi', 'tsu'], ['te', 'to'], { read: 'ta' }, { rev: 2 },
       cult('ojigi'),
       ['na', 'ni', 'nu'], ['ne', 'no'], { read: 'na' },
@@ -918,6 +1009,6 @@ const RANKS = [
 
 // ===== Índice de tarjetas =====
 
-const JP = { KANA_ROWS, LOGIC, VOCAB, KJ, KJ_BY, GRAMMAR, CONVS, CULTURE, STAGES, RANKS, CARDS, toKata };
+const JP = { KANA_ROWS, LOGIC, KNOTE, VOCAB, KJ, KJ_BY, GRAMMAR, CONVS, CULTURE, STAGES, RANKS, CARDS, toKata };
 if (typeof module !== 'undefined' && module.exports) module.exports = JP; else root.JP = JP;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,7 +1,7 @@
 'use strict';
 // Dojo · app de japonés (N5). Todo vive en el móvil (localStorage) y, con la clave de GitHub,
 // se guarda una copia en daily-score-datos y los minutos llegan a Daily Score.
-const { CARDS, STAGES, RANKS, GRAMMAR, CONVS, CULTURE, LOGIC, KJ, KANA_ROWS } = JP;
+const { CARDS, STAGES, RANKS, GRAMMAR, CONVS, CULTURE, LOGIC, KNOTE, KJ, KANA_ROWS } = JP;
 const REPO = 'albertomirandaordono-maker/daily-score-datos';
 const API = 'https://api.github.com/repos/' + REPO + '/contents/';
 const BACKUP = 'data/japones.json';
@@ -178,6 +178,7 @@ async function sayAll(list) { const my = ++seqTok; for (const [t, alt] of list) 
 function allClips() {
   const m = new Map(), add = (t, alt) => { t = clean(t); if (t) m.set((alt ? 'B' : 'A') + t, [t, !!alt]); };
   for (const id in CARDS) { const c = CARDS[id]; add(c.t === 'kana' ? c.ch : c.t === 'vocab' ? c.kana : c.wk); }
+  for (const id in CARDS) if (CARDS[id].ex && CARDS[id].t === 'kana') add(CARDS[id].ex[0]);
   for (const g of Object.values(GRAMMAR)) g.ex.forEach(e => add(e[0]));
   for (const s of STAGES) for (const i of s.items) if (i.words) i.words.forEach(w => add(w[0]));
   for (const c of Object.values(CONVS)) for (const l of c.lines) { if (l.w === 'me') l.o.forEach(o => add(o[0], 1)); else add(l.jp); }
@@ -444,6 +445,10 @@ function quiz(opts) {
     if (v.end) return opts.end(v);
     const q = v.qs[v.i], boss = !!opts.lives;
     const pct = Math.round(v.i * 100 / total());
+    if (q.teach) return `<div class="top"><button class="x" data-a="quit" aria-label="Salir">${ICON.x}</button><div class="bar" style="flex:1;height:10px"><i style="width:${pct}%"></i></div><span style="font-weight:600;font-size:14px">${v.i + 1}/${total()}</span></div>
+      <div class="small">${esc(opts.label)}${q.kicker ? ' · ' + esc(q.kicker) : ''}</div>
+      <div class="q" style="justify-content:flex-start;gap:10px;flex:none">${q.html}</div>
+      <button class="btn ink" data-a="nextq">${esc(q.btn || 'Entendido')}</button>`;
     const head = boss
       ? `<div class="top" style="justify-content:space-between"><button class="x dk" data-a="quit" aria-label="Salir">${ICON.x}</button><span class="k">Jefe · ${esc(opts.city)}</span><div class="row" style="gap:4px" role="img" aria-label="${v.lives} de ${opts.lives} vidas">${Array.from({ length: opts.lives }, (_, i) => ICON.heart(i < v.lives)).join('')}</div></div>
          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">${oniSvg(v.hp)}<div style="font-family:var(--hd);font-size:20px;font-weight:700">${esc(opts.bossName)}</div>
@@ -485,7 +490,11 @@ function quiz(opts) {
     save(true); render();
     if (!good) { const el = document.querySelector('.q'); el && el.classList.add('shake'); }
   };
-  v.after = () => { const q = v.qs[v.i]; if (!v.end && q && q.listen && v.picked == null && v.heard !== v.i) { v.heard = v.i; setTimeout(() => say(q.say), 250); } };
+  v.after = () => {
+    const q = v.qs[v.i]; if (v.end || !q) return;
+    if (q.teach) { setupTrace(); if (q.say && v.heard !== v.i) { v.heard = v.i; setTimeout(() => say(q.say), 250); } return; }
+    if (q.listen && v.picked == null && v.heard !== v.i) { v.heard = v.i; setTimeout(() => say(q.say), 250); }
+  };
   v.next = () => {
     v.picked = null; v.i++;
     if ((opts.lives && (v.lives <= 0 || v.right >= opts.needed)) || v.i >= total()) v.end = true;
@@ -521,7 +530,56 @@ function startPractice() {
     end: vv => resultView({ k: '練', t: 'Práctica terminada' }, [['Aciertos', vv.right + ' de ' + (vv.right + vv.wrong)], ['Mejor combo', '×' + vv.best], ['XP total', S.xp + '']]) }));
 }
 // Lección: fichas para aprender y luego preguntas
+// Lección de kana, muy pausada: explicación → cada kana con su ficha y práctica inmediata → resumen → reto final
+const para = t => t.split('\n').filter(Boolean).map(l => `<p style="margin:0 0 8px;line-height:1.55;text-align:left;font-size:16px">${esc(l)}</p>`).join('');
+const mark = (w, ch) => esc(w).split(ch).join(`<b style="color:var(--red)">${ch}</b>`);
+function kanaTeach(c) {
+  const row = (lab, t) => `<div class="bridge"><b>${lab}</b> ${t}</div>`;
+  return `<div class="big jp" style="font-family:var(--jp);font-size:84px;line-height:1.1">${c.ch}</div>
+    <div class="row" style="gap:12px;justify-content:center"><span style="font-family:var(--hd);font-size:28px;font-weight:700">${c.ro}</span><button class="au" data-a="say" data-v="${c.ch}" aria-label="Escuchar">${ICON.au}</button></div>
+    <div class="small">Dilo en voz alta: «${esc(c.ro)}»</div>
+    ${c.snd ? row('Cómo suena:', esc(c.snd)) : ''}
+    ${c.pair ? row('Su pareja en hiragana:', `<span class="jp" style="font-size:20px">${c.pair}</span> · mismo sonido, otra forma.`) : ''}
+    ${c.mn ? row('Truco:', esc(c.mn)) : ''}
+    ${c.tip ? row('Ojo:', esc(c.tip)) : ''}
+    ${c.ex ? `<button class="row card" data-a="say" data-v="${esc(c.ex[0])}" style="background:var(--bg);padding:10px 14px;width:100%;box-shadow:none"><span class="au" style="background:var(--card)">${ICON.au}</span><span style="text-align:left"><span class="small">Lo verás en…</span><br><span class="jp" style="font-size:22px;font-weight:700">${mark(c.ex[0], c.ch)}</span> <span class="small">${esc(c.ex[1])} · ${esc(c.ex[2])}</span></span></button>` : ''}
+    <canvas class="trace" id="trace" width="560" height="560" aria-label="Practica el trazo de ${c.ch}"></canvas><div class="row" style="gap:8px"><span class="small">Repásalo con el dedo</span><button class="pill" data-a="clear" style="background:var(--bg)">Borrar</button></div>`;
+}
+function startKanaLesson(stage, item) {
+  const ids = item.cards, c0 = CARDS[ids[0]], sc = c0.s, many = ids.length > 3;
+  const Q = (id, m) => Object.assign(makeQ(id, m), { mode: m });
+  const key = sc + ':' + ids.map(id => CARDS[id].ro).join('-');
+  let note = KNOTE[key];
+  if (!note) note = /y[aou]$|^(sh|ch|j)[aou]$/.test(c0.ro) && c0.ro.length > 1 && !['ya', 'yu', 'yo'].includes(c0.ro)
+    ? 'Sílabas pegadas: un kana de la columna i (き, し, ち…) + una ゃ, ゅ o ょ pequeña forman una sola sílaba. き + ゃ = きゃ (kya). Fíjate en el tamaño: la pequeña va más baja.\nNo hay formas nuevas: solo hay que leerlas juntas y deprisa.'
+    : (sc === 'k' ? 'Katakana: los mismos sonidos que ya conoces, con otra forma. En cada ficha verás su pareja en hiragana para compararlas.' : 'Kana nuevos para tu colección.');
+  const steps = [{ teach: 1, kicker: 'antes de empezar', btn: 'Vamos', html: `<div class="k">Hoy aprendes</div><div class="jp" style="font-size:56px;letter-spacing:10px">${ids.map(id => CARDS[id].ch).join('')}</div>${para(note)}
+    <div class="small" style="text-align:left">Cómo va: verás ${ids.length === 1 ? 'el carácter' : 'cada carácter'} con su truco, ${ids.length === 1 ? 'lo practicarás' : 'lo practicarás enseguida y luego pasarás al siguiente'}. Al final, un resumen y un reto mezclándolo con lo que ya sabías.</div>` }];
+  const seen = [];
+  const can = q => q.opts.length >= 2;
+  ids.forEach((id, j) => {
+    const c = CARDS[id];
+    steps.push({ teach: 1, kicker: 'nuevo ' + (j + 1) + ' de ' + ids.length, btn: '¡Lo tengo!', html: kanaTeach(c), say: c.ch });
+    seen.push(id); qctx = seen.slice();
+    const qs = [Q(id, 'fwd')];
+    if (!many) { qs.push(Q(id, 'listen')); if (j) qs.push(Q(seen[Math.floor(Math.random() * j)], 'rev')); }
+    steps.push(...qs.filter(can));
+  });
+  steps.push({ teach: 1, kicker: 'resumen', btn: 'Al reto final', html: `<div class="k">Repasa antes del reto</div>
+    <div style="display:flex;flex-direction:column;gap:8px;width:100%">${ids.map(id => { const c = CARDS[id]; return `<button class="row card" data-a="say" data-v="${c.ch}" style="background:var(--bg);box-shadow:none;padding:10px 12px;gap:12px;text-align:left"><span class="jp" style="font-size:38px;min-width:48px;text-align:center">${c.ch}</span><span><b>${c.ro}</b>${c.mn ? `<br><span class="small">${esc(c.mn)}</span>` : ''}</span></button>`; }).join('')}</div>
+    <div class="small">Toca cada uno para oírlo otra vez.</div>` });
+  qctx = ids;
+  const old = pick(Object.keys(S.cards).filter(id => CARDS[id] && CARDS[id].t === 'kana' && CARDS[id].s === sc && !ids.includes(id)), 4);
+  const fin = many ? [...ids.map(id => Q(id, 'fwd')), ...ids.map(id => Q(id, Math.random() < .5 ? 'listen' : 'rev'))]
+    : [...ids.map(id => Q(id, 'fwd')), ...ids.map(id => Q(id, 'listen')), ...ids.map(id => Q(id, 'rev'))];
+  steps.push(...shuffle([...fin, ...old.map(id => Q(id, ['fwd', 'rev', 'listen'][Math.floor(Math.random() * 3)]))]).filter(can));
+  open(quiz({ label: item.title, qs: steps, end: vv => {
+    if (!S.done[item.id]) { ids.forEach(srsLearn); S.done[item.id] = Date.now(); addXp(20); save(); }
+    return resultView({ k: '新', t: 'Lección completada' }, [['Aprendido', ids.map(id => CARDS[id].ch).join(' ')], ['Aciertos', vv.right + ' de ' + (vv.right + vv.wrong)], ['Primer repaso', 'mañana']], 'Volver al dojo', nextLabel(stage));
+  } }));
+}
 function startLesson(stage, item) {
+  if (item.type === 'kana') return startKanaLesson(stage, item);
   const ids = item.cards, v = { i: 0 };
   v.render = () => {
     const c = CARDS[ids[v.i]];
@@ -766,7 +824,7 @@ function settingsSheet() {
     <button class="btn ghost" style="border:2px solid var(--line)" data-a="say" data-v="こんにちは。にほんごを べんきょう しましょう。">Probar voz</button>
   </div>
   <button class="btn ghost" style="color:var(--red);border:2px solid var(--line)" data-a="reset">Borrar todo el progreso</button>
-  <div class="small" style="text-align:center">Dojo v7 · 日本語道場</div>`);
+  <div class="small" style="text-align:center">Dojo v8 · 日本語道場</div>`);
 }
 
 // ===== Eventos =====
