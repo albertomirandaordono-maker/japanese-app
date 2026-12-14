@@ -806,6 +806,7 @@ function settingsSheet() {
     <h3 style="font-size:16px">Voz de IA (ElevenLabs)</h3>
     <p class="small" style="margin:0">Voces japonesas que suenan a persona real. La clave solo se guarda en este iPhone. Cada frase se genera una vez y se queda en el móvil, así que gasta muy pocos créditos.</p>
     <label class="fld">Clave de ElevenLabs<input type="password" id="elkey" value="${esc(elKey())}" placeholder="sk_…" autocomplete="off"></label>
+    ${elKey() ? `<div style="display:flex;gap:8px"><button class="pill" style="background:var(--bg)" data-a="elshow">Mostrar clave</button><button class="pill" style="background:var(--bg)" data-a="elcopy">Copiar clave</button></div>` : ''}
     <button class="btn ind" data-a="elsave">Guardar y ver voces</button>
     <div class="small" id="elMsg">${elKey() ? (elVoice() ? 'Activada · ' + (+(ls('dj-el-used') || 0)) + ' caracteres usados' : 'Elige una voz abajo') : 'Sin activar: se usa la voz del iPhone.'}</div>
     ${elList.length ? `<div class="small" style="font-weight:600;color:var(--ink)">Elige la voz principal (1) y la tuya en las conversaciones (2):</div>
@@ -850,6 +851,8 @@ document.addEventListener('click', e => {
     gq: () => view.go(),
     cpick: () => view.pick(+val), ro: () => { view.ro = !view.ro; render(); }, convdone: () => view.done(),
     upick: () => view.pickU(+val), udone: () => view.done(),
+    elshow: () => { const i = $('#elkey'); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; const b = document.querySelector('[data-a="elshow"]'); if (b) b.textContent = show ? 'Ocultar clave' : 'Mostrar clave'; },
+    elcopy: async () => { try { await navigator.clipboard.writeText(elKey()); toast('Clave copiada'); } catch (_) { const i = $('#elkey'); i.type = 'text'; i.select(); toast('Mantén pulsado el texto y elige Copiar'); } },
     elsave: async () => {
       ls('dj-el-key', $('#elkey').value.trim() || null); const m = $('#elMsg');
       if (!elKey()) { elList = []; settingsSheet(); return; }
